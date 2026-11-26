@@ -61,6 +61,8 @@
   --code-block-bg:#151e2b;
   --border:#223044;
   --thought-border:#f4d03f;
+  --daime-leaf:#9cab83;
+  --daime-vine:#b7a17a;
   --llm-background:linear-gradient(120deg, transparent 0 18%, rgba(255,255,255,.10) 27%, transparent 39% 61%, rgba(255,255,255,.07) 72%, transparent 84%), linear-gradient(135deg, #343b44 0%, #272d34 24%, #46505b 49%, #2d343c 72%, #3a434d 100%);
   --terminal-comment:#39ff14;
   --article-tag-bg:rgba(244,208,63,.2);
@@ -111,6 +113,8 @@
   --code-block-bg:#eef1f4;
   --border:#c8d0d8;
   --thought-border:#a77b00;
+  --daime-leaf:#38583b;
+  --daime-vine:#675438;
   --llm-background:#eef0f2;
   --terminal-comment:#176b3a;
   --article-tag-bg:rgba(167,123,0,.16);
@@ -149,7 +153,7 @@
   --anguish-initial-angry:#573a18;
   --anguish-link-angry:#174ea6;
 }
-:root { --heading-menu-width:300px; --reader-touch-target:44px; --reader-toolbar-height:64px; }
+:root { --heading-menu-width:300px; --reader-toolbar-height:64px; }
 * { box-sizing:border-box; }
 html,body { margin:0; padding:0; background:var(--bg); color:var(--fg); }
 body {
@@ -375,6 +379,25 @@ aside[bigquestion] a { color:var(--bigquestion-link); }
   aside[thought] { animation:none; border-color:var(--thought-border); }
 }
 
+:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) {
+  --anguish-story-font:"Iowan Old Style", "Palatino Linotype", Palatino,
+    "TeX Gyre Pagella", "Book Antiqua", Georgia, serif;
+  display:flow-root;
+  font-family:var(--anguish-story-font);
+  font-size:1.06em;
+  line-height:1.75;
+}
+:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) :is(p, li, blockquote) { font-family:var(--anguish-story-font); }
+:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) > :is(ul, ol) { clear:left; }
+:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) > p:first-of-type .aside-initial {
+  float:left;
+  margin:.08em .07em 0 0;
+  font-family:"Zierinitialen 1", Metamorphous, "MathJax_Fraktur", "Cinzel Decorative", Copperplate, "Noto Serif Display", "TeX Gyre Schola", Georgia, serif;
+  font-size:4.6em;
+  font-style:normal;
+  font-weight:400;
+  line-height:.74;
+}
 /* Emotionally inflected narrative passages within mixed technical journals. */
 :where(
   aside[neutral],
@@ -390,18 +413,12 @@ aside[bigquestion] a { color:var(--bigquestion-link); }
   --anguish-link:var(--anguish-link-neutral);
   --anguish-mix-angle:135deg;
   --anguish-stripe-width:1.25rem;
-  --anguish-story-font:"Iowan Old Style", "Palatino Linotype", Palatino,
-    "TeX Gyre Pagella", "Book Antiqua", Georgia, serif;
   margin:1.75em 0;
   padding:1.4em clamp(1.9em, 4.5vw, 3.8em) 1.55em 1.2em;
   border:0;
   border-radius:0;
   background:var(--anguish-bg);
   color:var(--anguish-fg);
-  display:flow-root;
-  font-family:var(--anguish-story-font);
-  font-size:1.06em;
-  line-height:1.75;
 }
 aside[neutral] {
   --anguish-bg:var(--anguish-background-neutral);
@@ -1154,17 +1171,8 @@ aside[neutral][happy][sad][annoyed][disgusted][angry][stripes] {
   aside[annoyed],
   aside[disgusted],
   aside[angry]
-) > :is(ul, ol) { clear:left; }
-:where(
-  aside[neutral],
-  aside[happy],
-  aside[sad],
-  aside[annoyed],
-  aside[disgusted],
-  aside[angry]
 ) :is(p, li, blockquote) {
   color:var(--anguish-fg);
-  font-family:var(--anguish-story-font);
 }
 :where(
   aside[neutral],
@@ -1182,14 +1190,7 @@ aside[neutral][happy][sad][annoyed][disgusted][angry][stripes] {
   aside[disgusted],
   aside[angry]
 ) > p:first-of-type .aside-initial {
-  float:left;
-  margin:.08em .07em 0 0;
   color:var(--anguish-initial);
-  font-family:"Zierinitialen 1", Metamorphous, "MathJax_Fraktur", "Cinzel Decorative", Copperplate, "Noto Serif Display", "TeX Gyre Schola", Georgia, serif;
-  font-size:4.6em;
-  font-style:normal;
-  font-weight:400;
-  line-height:.74;
 }
 aside[disgusted] {
   --anguish-story-font:Purisa, "Comic Sans MS", "Chalkboard SE", cursive;
@@ -1343,6 +1344,9 @@ aside pre { border:0; }
 table { border-collapse:collapse; width:100%; max-width:100%; }
 th,td { border:1px solid var(--border); padding:8px 10px; }
 img { max-width:100%; height:auto; display:block; border:1px solid var(--border); border-radius:0; }
+video { display:block; max-width:100%; height:auto; background:var(--code-bg); }
+.media-item > video { width:100%; max-height:260px; }
+.media-video-fallback { display:none; }
 /* Markdown often wraps images in <p>; help keep the whole thing together */
 p > img { display:block; }
 .media-grid {
@@ -1363,6 +1367,7 @@ p > img { display:block; }
   border-radius:0; cursor:zoom-in; text-align:inherit;
 }
 .media-open:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.media-open.media-video-open { height:auto; padding:.35em; cursor:pointer; font:inherit; }
 .media-open img {
   max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain;
   border:0; background:var(--code-bg);
@@ -1416,10 +1421,11 @@ html.reader-dialog-open { overflow:hidden; }
   display:flex; align-items:center; justify-content:center;
   min-height:0; min-width:0;
 }
-.image-viewer__image {
+.image-viewer__image, .image-viewer__video {
   max-width:100%; max-height:100%; width:100%; height:100%; min-width:0; min-height:0;
   object-fit:contain; border:1px solid var(--border); background:var(--code-bg);
 }
+.image-viewer__link[hidden], .image-viewer__video[hidden] { display:none; }
 .image-viewer__caption {
   color:var(--fg); font-size:1rem; font-style:italic; line-height:1.5; text-align:center;
   max-width:min(100%, 900px); margin:0 auto; overflow-wrap:anywhere;
@@ -1522,6 +1528,8 @@ button.heading-menu__label {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   font-weight:600; color:var(--muted); margin:0 0 1rem 0;
 }
+
+:root { --reader-touch-target:44px; }
 .reader-controls {
   position:fixed; top:12px; right:12px; z-index:60;
   display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; max-width:calc(100vw - 24px);
@@ -1530,7 +1538,7 @@ button.heading-menu__label {
 .reader-controls button {
   display:grid; place-items:center; min-width:42px; height:42px; padding:0 10px;
   color:var(--fg); background:var(--code-bg); border:1px solid var(--border);
-  border-radius:0; cursor:pointer; font:1.25rem/1 system-ui,sans-serif;
+  border-radius:0; cursor:pointer; font:1.25rem/1 var(--reader-controls-font, system-ui,sans-serif);
   pointer-events:auto; touch-action:manipulation;
 }
 .reader-controls .image-layout-option { font-size:.85rem; }
@@ -1542,9 +1550,17 @@ button.heading-menu__label {
 .reader-controls button:hover { color:var(--accent); border-color:var(--accent); }
 .reader-controls button[aria-pressed="true"]:hover { color:var(--bg); }
 .reader-controls button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (max-width: 840px) {
+  .reader-controls { right:8px; gap:4px; }
+  .reader-controls [data-reader-group="image-layout"] { display:none; }
+}
+@media (pointer:coarse), (max-width: 840px) {
+  .reader-controls button { min-width:var(--reader-touch-target); min-height:var(--reader-touch-target); }
+}
+
 
 /* -------- Print/PDF tuning -------- */
-@page { size:A4 portrait; margin:4.5mm; }
+@page { size:210mm 297mm; margin:4.5mm; }
 @media print {
   :root, :root[data-theme] {
   color-scheme:light;
@@ -1558,6 +1574,8 @@ button.heading-menu__label {
   --code-block-bg:#eef1f4;
   --border:#c8d0d8;
   --thought-border:#a77b00;
+  --daime-leaf:#38583b;
+  --daime-vine:#675438;
   --llm-background:#eef0f2;
   --terminal-comment:#176b3a;
   --article-tag-bg:rgba(167,123,0,.16);
@@ -1611,13 +1629,19 @@ button.heading-menu__label {
     color-adjust: exact;
   }
 
-  body > main { max-width:100%; margin:0; padding:0; }
+  /* Match pre-print measurements to the actual page, even from a narrow viewport. */
+  html body > main, html body.has-heading-menu > main {
+    width:201mm;
+    max-width:none; margin:0; padding:0;
+  }
   article .media-grid { flex-direction:column; align-items:center; }
   .media-grid > .media-item {
     flex:none; width:var(--print-image-width); max-width:none;
   }
   .media-item .media-open { height:auto; }
   .media-item .media-open img { width:100%; max-height:none; }
+  article video, .media-video-open { display:none !important; }
+  .media-video-fallback { display:block; overflow-wrap:anywhere; }
   .media-grid > .media-group-caption { flex:none; width:var(--print-image-width); }
   .media-standalone > img { width:auto; max-width:var(--print-image-width); }
   .print-toc {
@@ -1674,8 +1698,6 @@ button.heading-menu__label {
 
 /* -------- Mobile tweaks -------- */
 @media (max-width: 840px) {
-  .reader-controls { right:8px; gap:4px; }
-  .reader-controls [data-reader-group="image-layout"] { display:none; }
   .reader-dialog { padding:8px; }
   .reader-dialog__panel { gap:6px; }
   .reader-dialog__header { gap:6px; }
@@ -1709,7 +1731,6 @@ button.heading-menu__label {
 }
 @media (pointer:coarse), (max-width: 840px) {
   .keyboard-hint, .reader-dialog__shortcuts { display:none; }
-  .reader-controls button,
   .heading-menu__open,
   .heading-menu__close,
   .heading-menu__level-button,
@@ -1734,11 +1755,36 @@ button.heading-menu__label {
   :root[data-image-layout="figures"] .media-grid { display:block; }
   :root[data-image-layout="figures"] .media-item { max-width:none; margin:1.2em 0; }
   :root[data-image-layout="figures"] .media-open { height:auto; }
-  :root[data-image-layout="figures"] .media-open img { width:100%; max-height:none; }
+  :root[data-image-layout="figures"] .media-open img,
+  :root[data-image-layout="figures"] .media-item > video { width:100%; max-height:none; }
   :root[data-image-layout="two-thirds"] .media-grid { display:block; }
   :root[data-image-layout="two-thirds"] .media-item { width:67%; max-width:67%; margin:1.2em 0; }
   :root[data-image-layout="two-thirds"] .media-open { height:auto; }
-  :root[data-image-layout="two-thirds"] .media-open img { width:100%; max-height:none; }
+  :root[data-image-layout="two-thirds"] .media-open img,
+  :root[data-image-layout="two-thirds"] .media-item > video { width:100%; max-height:none; }
+}
+
+aside[daime] {
+  --daime-gutter:clamp(30px, 6vw, 48px);
+  margin:1.6em 0;
+  border:var(--daime-gutter) solid transparent;
+  padding:.2em .35em;
+  min-width:0;
+  min-height:calc(var(--daime-gutter) * 2 + 1em);
+  background:var(--bg);
+  /* A single sliced background continues through printed page fragments.
+     Chromium repeats border-image corners over continuation text instead. */
+  background-origin:border-box;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+  color:var(--fg);
+  box-decoration-break:slice;
+  -webkit-box-decoration-break:slice;
+}
+aside[daime] > :first-child { margin-top:0; }
+aside[daime] > :last-child { margin-bottom:0; }
+@media print {
+  aside[daime] { --daime-gutter:10mm; }
 }
 
 pre { line-height: 125%; }
@@ -2001,7 +2047,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <main>
   <nav aria-label="Table of contents" class="print-toc"><p class="print-toc__title">Contents</p><ul class="print-toc__tree"><li class="print-toc__item"><a class="print-toc__link" href="#gestao-de-residuos">Gestão de resíduos</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#o-que-fazer-com">O que fazer com …</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#comida-para-galinhaspatos">… comida para galinhas/patos 🐔🦆</a></li><li class="print-toc__item"><a class="print-toc__link" href="#ossos">… ossos 🦴🦴</a></li><li class="print-toc__item"><a class="print-toc__link" href="#residuos-compostaveis-que-os-animais-nao-comem">… resíduos compostáveis que os animais não comem</a></li><li class="print-toc__item"><a class="print-toc__link" href="#papel-higienico">… papel higiênico</a></li><li class="print-toc__item"><a class="print-toc__link" href="#plastico-papelao-isopor-lixo-para-ser-queimado">… plástico, papelão, isopor (lixo para ser queimado 🔥)</a></li><li class="print-toc__item"><a class="print-toc__link" href="#metal">… metal</a></li><li class="print-toc__item"><a class="print-toc__link" href="#vidro">… vidro</a></li><li class="print-toc__item"><a class="print-toc__link" href="#pilhas-baterias-lixo-eletronico-lixo-quimico">… pilhas, baterias, lixo eletrônico, lixo químico 🔋️📺🎨🧪</a></li><li class="print-toc__item"><a class="print-toc__link" href="#oleo-de-cozinha-usado">… óleo de cozinha usado</a></li><li class="print-toc__item"><a class="print-toc__link" href="#outros-residuos-que-nao-se-enquadram-em-nenhuma-das-categorias-acima">… outros resíduos que não se enquadram em nenhuma das categorias acima</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#recapitulando">Recapitulando …</a></li><li class="print-toc__item"><a class="print-toc__link" href="#algumas-ilustracoes">Algumas ilustrações</a></li><li class="print-toc__item"><a class="print-toc__link" href="#discussao">Discussão</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#mas-queimar-plastico-e-bom">Mas queimar plástico é bom?</a></li><li class="print-toc__item"><a class="print-toc__link" href="#mas-depositar-lixo-no-lixao-entao-e-bom">Mas depositar lixo no lixão então é bom?</a></li><li class="print-toc__item"><a class="print-toc__link" href="#como-queimar-residuos">Como queimar resíduos</a></li><li class="print-toc__item"><a class="print-toc__link" href="#conclusao">Conclusão</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#referencias">Referências</a></li></ul></li></ul></nav>
   <article class="markdown-body">
-  <p class="convnote">Converted from gestao_de_residuos.md in 2026-11-11 16:07:03</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="20" style="font-size:2.400rem">não</span>
+  <p class="convnote">Converted from gestao_de_residuos.md in 2026-11-26 16:24:18</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="20" style="font-size:2.400rem">não</span>
 <span class="word-cloud__word" data-count="16" style="font-size:2.161rem">lixo</span>
 <span class="word-cloud__word" data-count="15" style="font-size:2.096rem">resíduos</span>
 <span class="word-cloud__word" data-count="11" style="font-size:1.814rem">queima</span>
@@ -2239,22 +2285,22 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <p class="reader-dialog__shortcuts">Scroll: PgUp / PgDn · Home / End</p>
   </div>
 </dialog>
-<dialog class="reader-dialog image-viewer" id="image-viewer" data-dialog data-image-viewer aria-labelledby="image-viewer-title">
-  <div class="reader-dialog__panel">
-    <header class="reader-dialog__header">
-      <h2 class="reader-dialog__title" id="image-viewer-title">Image gallery</h2>
-      <button type="button" class="reader-dialog__button reader-dialog__close" data-dialog-close aria-label="Close" aria-keyshortcuts="Escape">X<span class="keyboard-hint"> (Esc)</span></button>
-    </header>
-    <div class="reader-dialog__content image-viewer__body"><div class="image-viewer__stage">
-    <button type="button" class="reader-dialog__button image-viewer__button image-viewer__prev" data-viewer-prev aria-label="Previous image" aria-keyshortcuts="ArrowLeft">◀</button>
-    <a class="image-viewer__link" target="_blank" rel="noopener noreferrer" aria-label="Open image in a new tab">
-      <img class="image-viewer__image" alt="">
-    </a>
-    <button type="button" class="reader-dialog__button image-viewer__button image-viewer__next" data-viewer-next aria-label="Next image" aria-keyshortcuts="ArrowRight">▶</button>
-    <div class="image-viewer__caption" aria-live="polite"></div>
-  </div></div>
-    
-  </div>
+<dialog aria-labelledby="image-viewer-title" class="reader-dialog image-viewer" data-dialog="" data-image-viewer="" id="image-viewer">
+<div class="reader-dialog__panel">
+<header class="reader-dialog__header">
+<h2 class="reader-dialog__title" id="image-viewer-title">Media gallery</h2>
+<button aria-keyshortcuts="Escape" aria-label="Close" class="reader-dialog__button reader-dialog__close" data-dialog-close="" type="button">X<span class="keyboard-hint"> (Esc)</span></button>
+</header>
+<div class="reader-dialog__content image-viewer__body"><div class="image-viewer__stage">
+<button aria-keyshortcuts="ArrowLeft" aria-label="Previous media" class="reader-dialog__button image-viewer__button image-viewer__prev" data-viewer-prev="" type="button">◀</button>
+<a aria-label="Open image in a new tab" class="image-viewer__link" rel="noopener noreferrer" target="_blank">
+<img alt="" class="image-viewer__image"/>
+</a>
+<video aria-keyshortcuts="Space" class="image-viewer__video" controls="" hidden="" playsinline="" preload="metadata" tabindex="0"></video>
+<button aria-keyshortcuts="ArrowRight" aria-label="Next media" class="reader-dialog__button image-viewer__button image-viewer__next" data-viewer-next="" type="button">▶</button>
+<div aria-live="polite" class="image-viewer__caption"></div>
+</div></div>
+<p class="reader-dialog__shortcuts">Previous / next: ← / → · Video play / pause: Space</p></div>
 </dialog>
 <script>
 window.readerDialogs = (() => {
@@ -2287,7 +2333,11 @@ window.readerDialogs = (() => {
       onClose();
       if (opener?.isConnected && (!stack.length || stack.at(-1).contains(opener))) {
         const focusTarget = opener;
-        setTimeout(() => focusTarget.focus({preventScroll: true}), 0);
+        setTimeout(() => {
+          if (!dialog.open && (!stack.length || stack.at(-1).contains(focusTarget))) {
+            focusTarget.focus({preventScroll: true});
+          }
+        }, 0);
       }
     });
     dialog.addEventListener('cancel', event => {
@@ -2392,31 +2442,68 @@ window.readerDialogs = (() => {
 </script>
 <script>
 (function () {
+  const inlineVideos = Array.from(document.querySelectorAll('article video'));
+  if (inlineVideos.length) {
+    const visibility = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || entry.intersectionRatio === 0) entry.target.pause();
+      });
+    });
+    inlineVideos.forEach(video => visibility.observe(video));
+  }
   const triggers = Array.from(document.querySelectorAll('.media-open'));
   const viewer = document.querySelector('[data-image-viewer]');
   if (!triggers.length || !viewer) return;
 
   const imageLink = viewer.querySelector('.image-viewer__link');
   const image = viewer.querySelector('.image-viewer__image');
+  const video = viewer.querySelector('.image-viewer__video');
   const caption = viewer.querySelector('.image-viewer__caption');
   const prevButton = viewer.querySelector('[data-viewer-prev]');
   const nextButton = viewer.querySelector('[data-viewer-next]');
   const modal = window.readerDialogs.register(viewer, {onClose() {
+    clearVideo();
     image.removeAttribute('src');
     imageLink.removeAttribute('href');
   }});
   let currentIndex = 0;
 
+  function clearVideo() {
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.replaceChildren();
+    video.load();
+  }
+
   function show(index) {
     currentIndex = (index + triggers.length) % triggers.length;
     const trigger = triggers[currentIndex];
-    const source = trigger.querySelector('img');
+    const source = trigger.closest('figure').querySelector('img, video');
     if (!source) return;
-    const imageSource = source.currentSrc || source.src;
-    image.src = imageSource;
-    image.alt = source.alt || '';
-    image.title = source.title;
-    imageLink.href = imageSource;
+    const mediaHadFocus = document.activeElement === video || document.activeElement === imageLink;
+    clearVideo();
+    const isVideo = source.tagName === 'VIDEO';
+    video.hidden = !isVideo;
+    video.toggleAttribute('data-dialog-initial-focus', isVideo);
+    imageLink.hidden = isVideo;
+    if (isVideo) {
+      source.pause();
+      if (source.getAttribute('src')) video.src = source.src;
+      if (source.poster) video.poster = source.poster;
+      for (const child of source.querySelectorAll('source, track')) {
+        video.append(child.cloneNode(true));
+      }
+      video.setAttribute('aria-label', source.getAttribute('aria-label') || 'Video');
+      video.title = source.title;
+      video.load();
+    } else {
+      const imageSource = source.currentSrc || source.src;
+      image.src = imageSource;
+      image.alt = source.alt || '';
+      image.title = source.title;
+      imageLink.href = imageSource;
+    }
     if (trigger.dataset.viewerCaption) {
       caption.textContent = trigger.dataset.viewerCaption;
       caption.dataset.empty = 'false';
@@ -2424,10 +2511,12 @@ window.readerDialogs = (() => {
       caption.textContent = 'no caption';
       caption.dataset.empty = 'true';
     }
+    if (viewer.open && mediaHadFocus) (isVideo ? video : imageLink).focus({preventScroll: true});
   }
 
   triggers.forEach(function (trigger, index) {
     trigger.addEventListener('click', function () {
+      inlineVideos.forEach(video => video.pause());
       show(index);
       modal.open(trigger);
     });
@@ -2435,8 +2524,22 @@ window.readerDialogs = (() => {
 
   prevButton.addEventListener('click', function () { show(currentIndex - 1); });
   nextButton.addEventListener('click', function () { show(currentIndex + 1); });
+  function playbackKey(event) {
+    if (event.key !== ' ' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.type !== 'keydown' || event.repeat) return;
+    if (video.paused) {
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') console.warn('Video playback failed:', error);
+      });
+    } else video.pause();
+  }
+  // Capture before native controls so one Space press cannot toggle twice.
+  for (const type of ['keydown', 'keyup']) video.addEventListener(type, playbackKey, true);
 })();
 </script>
+
 
 <script>
 (function () {
@@ -2512,5 +2615,6 @@ window.readerDialogs = (() => {
   }
 })();
 </script>
+
 
 </body></html>

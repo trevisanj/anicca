@@ -61,6 +61,8 @@
   --code-block-bg:#151e2b;
   --border:#223044;
   --thought-border:#f4d03f;
+  --daime-leaf:#9cab83;
+  --daime-vine:#b7a17a;
   --llm-background:linear-gradient(120deg, transparent 0 18%, rgba(255,255,255,.10) 27%, transparent 39% 61%, rgba(255,255,255,.07) 72%, transparent 84%), linear-gradient(135deg, #343b44 0%, #272d34 24%, #46505b 49%, #2d343c 72%, #3a434d 100%);
   --terminal-comment:#39ff14;
   --article-tag-bg:rgba(244,208,63,.2);
@@ -111,6 +113,8 @@
   --code-block-bg:#eef1f4;
   --border:#c8d0d8;
   --thought-border:#a77b00;
+  --daime-leaf:#38583b;
+  --daime-vine:#675438;
   --llm-background:#eef0f2;
   --terminal-comment:#176b3a;
   --article-tag-bg:rgba(167,123,0,.16);
@@ -149,7 +153,7 @@
   --anguish-initial-angry:#573a18;
   --anguish-link-angry:#174ea6;
 }
-:root { --heading-menu-width:300px; --reader-touch-target:44px; --reader-toolbar-height:64px; }
+:root { --heading-menu-width:300px; --reader-toolbar-height:64px; }
 * { box-sizing:border-box; }
 html,body { margin:0; padding:0; background:var(--bg); color:var(--fg); }
 body {
@@ -375,6 +379,25 @@ aside[bigquestion] a { color:var(--bigquestion-link); }
   aside[thought] { animation:none; border-color:var(--thought-border); }
 }
 
+:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) {
+  --anguish-story-font:"Iowan Old Style", "Palatino Linotype", Palatino,
+    "TeX Gyre Pagella", "Book Antiqua", Georgia, serif;
+  display:flow-root;
+  font-family:var(--anguish-story-font);
+  font-size:1.06em;
+  line-height:1.75;
+}
+:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) :is(p, li, blockquote) { font-family:var(--anguish-story-font); }
+:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) > :is(ul, ol) { clear:left; }
+:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) > p:first-of-type .aside-initial {
+  float:left;
+  margin:.08em .07em 0 0;
+  font-family:"Zierinitialen 1", Metamorphous, "MathJax_Fraktur", "Cinzel Decorative", Copperplate, "Noto Serif Display", "TeX Gyre Schola", Georgia, serif;
+  font-size:4.6em;
+  font-style:normal;
+  font-weight:400;
+  line-height:.74;
+}
 /* Emotionally inflected narrative passages within mixed technical journals. */
 :where(
   aside[neutral],
@@ -390,18 +413,12 @@ aside[bigquestion] a { color:var(--bigquestion-link); }
   --anguish-link:var(--anguish-link-neutral);
   --anguish-mix-angle:135deg;
   --anguish-stripe-width:1.25rem;
-  --anguish-story-font:"Iowan Old Style", "Palatino Linotype", Palatino,
-    "TeX Gyre Pagella", "Book Antiqua", Georgia, serif;
   margin:1.75em 0;
   padding:1.4em clamp(1.9em, 4.5vw, 3.8em) 1.55em 1.2em;
   border:0;
   border-radius:0;
   background:var(--anguish-bg);
   color:var(--anguish-fg);
-  display:flow-root;
-  font-family:var(--anguish-story-font);
-  font-size:1.06em;
-  line-height:1.75;
 }
 aside[neutral] {
   --anguish-bg:var(--anguish-background-neutral);
@@ -1154,17 +1171,8 @@ aside[neutral][happy][sad][annoyed][disgusted][angry][stripes] {
   aside[annoyed],
   aside[disgusted],
   aside[angry]
-) > :is(ul, ol) { clear:left; }
-:where(
-  aside[neutral],
-  aside[happy],
-  aside[sad],
-  aside[annoyed],
-  aside[disgusted],
-  aside[angry]
 ) :is(p, li, blockquote) {
   color:var(--anguish-fg);
-  font-family:var(--anguish-story-font);
 }
 :where(
   aside[neutral],
@@ -1182,14 +1190,7 @@ aside[neutral][happy][sad][annoyed][disgusted][angry][stripes] {
   aside[disgusted],
   aside[angry]
 ) > p:first-of-type .aside-initial {
-  float:left;
-  margin:.08em .07em 0 0;
   color:var(--anguish-initial);
-  font-family:"Zierinitialen 1", Metamorphous, "MathJax_Fraktur", "Cinzel Decorative", Copperplate, "Noto Serif Display", "TeX Gyre Schola", Georgia, serif;
-  font-size:4.6em;
-  font-style:normal;
-  font-weight:400;
-  line-height:.74;
 }
 aside[disgusted] {
   --anguish-story-font:Purisa, "Comic Sans MS", "Chalkboard SE", cursive;
@@ -1343,6 +1344,9 @@ aside pre { border:0; }
 table { border-collapse:collapse; width:100%; max-width:100%; }
 th,td { border:1px solid var(--border); padding:8px 10px; }
 img { max-width:100%; height:auto; display:block; border:1px solid var(--border); border-radius:0; }
+video { display:block; max-width:100%; height:auto; background:var(--code-bg); }
+.media-item > video { width:100%; max-height:260px; }
+.media-video-fallback { display:none; }
 /* Markdown often wraps images in <p>; help keep the whole thing together */
 p > img { display:block; }
 .media-grid {
@@ -1363,6 +1367,7 @@ p > img { display:block; }
   border-radius:0; cursor:zoom-in; text-align:inherit;
 }
 .media-open:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.media-open.media-video-open { height:auto; padding:.35em; cursor:pointer; font:inherit; }
 .media-open img {
   max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain;
   border:0; background:var(--code-bg);
@@ -1416,10 +1421,11 @@ html.reader-dialog-open { overflow:hidden; }
   display:flex; align-items:center; justify-content:center;
   min-height:0; min-width:0;
 }
-.image-viewer__image {
+.image-viewer__image, .image-viewer__video {
   max-width:100%; max-height:100%; width:100%; height:100%; min-width:0; min-height:0;
   object-fit:contain; border:1px solid var(--border); background:var(--code-bg);
 }
+.image-viewer__link[hidden], .image-viewer__video[hidden] { display:none; }
 .image-viewer__caption {
   color:var(--fg); font-size:1rem; font-style:italic; line-height:1.5; text-align:center;
   max-width:min(100%, 900px); margin:0 auto; overflow-wrap:anywhere;
@@ -1522,6 +1528,8 @@ button.heading-menu__label {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   font-weight:600; color:var(--muted); margin:0 0 1rem 0;
 }
+
+:root { --reader-touch-target:44px; }
 .reader-controls {
   position:fixed; top:12px; right:12px; z-index:60;
   display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; max-width:calc(100vw - 24px);
@@ -1530,7 +1538,7 @@ button.heading-menu__label {
 .reader-controls button {
   display:grid; place-items:center; min-width:42px; height:42px; padding:0 10px;
   color:var(--fg); background:var(--code-bg); border:1px solid var(--border);
-  border-radius:0; cursor:pointer; font:1.25rem/1 system-ui,sans-serif;
+  border-radius:0; cursor:pointer; font:1.25rem/1 var(--reader-controls-font, system-ui,sans-serif);
   pointer-events:auto; touch-action:manipulation;
 }
 .reader-controls .image-layout-option { font-size:.85rem; }
@@ -1542,9 +1550,17 @@ button.heading-menu__label {
 .reader-controls button:hover { color:var(--accent); border-color:var(--accent); }
 .reader-controls button[aria-pressed="true"]:hover { color:var(--bg); }
 .reader-controls button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (max-width: 840px) {
+  .reader-controls { right:8px; gap:4px; }
+  .reader-controls [data-reader-group="image-layout"] { display:none; }
+}
+@media (pointer:coarse), (max-width: 840px) {
+  .reader-controls button { min-width:var(--reader-touch-target); min-height:var(--reader-touch-target); }
+}
+
 
 /* -------- Print/PDF tuning -------- */
-@page { size:A4 portrait; margin:4.5mm; }
+@page { size:210mm 297mm; margin:4.5mm; }
 @media print {
   :root, :root[data-theme] {
   color-scheme:light;
@@ -1558,6 +1574,8 @@ button.heading-menu__label {
   --code-block-bg:#eef1f4;
   --border:#c8d0d8;
   --thought-border:#a77b00;
+  --daime-leaf:#38583b;
+  --daime-vine:#675438;
   --llm-background:#eef0f2;
   --terminal-comment:#176b3a;
   --article-tag-bg:rgba(167,123,0,.16);
@@ -1611,13 +1629,19 @@ button.heading-menu__label {
     color-adjust: exact;
   }
 
-  body > main { max-width:100%; margin:0; padding:0; }
+  /* Match pre-print measurements to the actual page, even from a narrow viewport. */
+  html body > main, html body.has-heading-menu > main {
+    width:201mm;
+    max-width:none; margin:0; padding:0;
+  }
   article .media-grid { flex-direction:column; align-items:center; }
   .media-grid > .media-item {
     flex:none; width:var(--print-image-width); max-width:none;
   }
   .media-item .media-open { height:auto; }
   .media-item .media-open img { width:100%; max-height:none; }
+  article video, .media-video-open { display:none !important; }
+  .media-video-fallback { display:block; overflow-wrap:anywhere; }
   .media-grid > .media-group-caption { flex:none; width:var(--print-image-width); }
   .media-standalone > img { width:auto; max-width:var(--print-image-width); }
   .print-toc {
@@ -1674,8 +1698,6 @@ button.heading-menu__label {
 
 /* -------- Mobile tweaks -------- */
 @media (max-width: 840px) {
-  .reader-controls { right:8px; gap:4px; }
-  .reader-controls [data-reader-group="image-layout"] { display:none; }
   .reader-dialog { padding:8px; }
   .reader-dialog__panel { gap:6px; }
   .reader-dialog__header { gap:6px; }
@@ -1709,7 +1731,6 @@ button.heading-menu__label {
 }
 @media (pointer:coarse), (max-width: 840px) {
   .keyboard-hint, .reader-dialog__shortcuts { display:none; }
-  .reader-controls button,
   .heading-menu__open,
   .heading-menu__close,
   .heading-menu__level-button,
@@ -1734,11 +1755,36 @@ button.heading-menu__label {
   :root[data-image-layout="figures"] .media-grid { display:block; }
   :root[data-image-layout="figures"] .media-item { max-width:none; margin:1.2em 0; }
   :root[data-image-layout="figures"] .media-open { height:auto; }
-  :root[data-image-layout="figures"] .media-open img { width:100%; max-height:none; }
+  :root[data-image-layout="figures"] .media-open img,
+  :root[data-image-layout="figures"] .media-item > video { width:100%; max-height:none; }
   :root[data-image-layout="two-thirds"] .media-grid { display:block; }
   :root[data-image-layout="two-thirds"] .media-item { width:67%; max-width:67%; margin:1.2em 0; }
   :root[data-image-layout="two-thirds"] .media-open { height:auto; }
-  :root[data-image-layout="two-thirds"] .media-open img { width:100%; max-height:none; }
+  :root[data-image-layout="two-thirds"] .media-open img,
+  :root[data-image-layout="two-thirds"] .media-item > video { width:100%; max-height:none; }
+}
+
+aside[daime] {
+  --daime-gutter:clamp(30px, 6vw, 48px);
+  margin:1.6em 0;
+  border:var(--daime-gutter) solid transparent;
+  padding:.2em .35em;
+  min-width:0;
+  min-height:calc(var(--daime-gutter) * 2 + 1em);
+  background:var(--bg);
+  /* A single sliced background continues through printed page fragments.
+     Chromium repeats border-image corners over continuation text instead. */
+  background-origin:border-box;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+  color:var(--fg);
+  box-decoration-break:slice;
+  -webkit-box-decoration-break:slice;
+}
+aside[daime] > :first-child { margin-top:0; }
+aside[daime] > :last-child { margin-bottom:0; }
+@media print {
+  aside[daime] { --daime-gutter:10mm; }
 }
 
 pre { line-height: 125%; }
@@ -2001,7 +2047,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <main>
   <nav aria-label="Table of contents" class="print-toc"><p class="print-toc__title">Contents</p><ul class="print-toc__tree"><li class="print-toc__item"><a class="print-toc__link" href="#agrofloresta">Agrofloresta</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#20260625">20260625</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260626">20260626</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260627">20260627</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#agrofloresta_1">Agrofloresta</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260628">20260628</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#aula-de-ingles">Aula de inglês</a></li><li class="print-toc__item"><a class="print-toc__link" href="#passeio-de-canoa">Passeio de canoa</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bolo">Bolo</a></li><li class="print-toc__item"><a class="print-toc__link" href="#agua">Água</a></li><li class="print-toc__item"><a class="print-toc__link" href="#fim-de-tarde">Fim de tarde</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260629">20260629</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260630">20260630</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#cuidado">Cuidado</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260701">20260701</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#galera-nao-quis-comer-folha-nao">Galera não quis comer folha não</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260702">20260702</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260703">20260703</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-1">█████ █████ ██████ █████ ██ “ ███████ ”</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-2">██</a></li><li class="print-toc__item"><a class="print-toc__link" href="#6-da-manha">6 da manhã</a></li><li class="print-toc__item"><a class="print-toc__link" href="#back-to-the-roca">Back to the roça</a></li><li class="print-toc__item"><a class="print-toc__link" href="#pato-a-cabidela">Pato à cabidela</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260704">20260704</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260705">20260705</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#andando-pela-estrada">Andando pela estrada</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#aula-de-ingles_1">Aula de inglês</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260706">20260706</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#composteira">Composteira</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260707">20260707</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260708">20260708</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260709">20260709</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#conserto-da-caixa-dagua">Conserto da caixa d’água</a></li><li class="print-toc__item"><a class="print-toc__link" href="#abundancia">Abundância</a></li><li class="print-toc__item"><a class="print-toc__link" href="#queima-do-lixo">Queima do lixo</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260710">20260710</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260711">20260711</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260712">20260712</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260714">20260714</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260716">20260716</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260717">20260717</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260719">20260719</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260720">20260720</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260721">20260721</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#conversa-com-a-profa-violeta-loureiro">Conversa com a profa. Violeta Loureiro</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260722">20260722</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260723">20260723</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260724">20260724</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#trabalho-pra-corno">Trabalho pra corno</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260727">20260727</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-3">O # ██████ quer ██ ██████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260728">20260728</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260728_1">20260728</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260729">20260729</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260731">20260731</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260801">20260801</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260802">20260802</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#aula-de-ingles-englishclass">Aula de inglês #englishclass</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260803">20260803</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260804">20260804</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#lixo">Lixo</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-4">█ ██████████ █████████ ███ █████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260805">20260805</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260806">20260806</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-5">█████ ██ ███████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-6">Explicação ██ ███████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-7">Explicação ██ ██</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-8">███████ █████ █ ███ #agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-9">██████ , ██████ ███████████ ███ █████ ██ ██████████ ███ .</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-10">█████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260807">20260807</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260808">20260808</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#cha-anti-inflamatorio">Chá anti-inflamatório</a></li><li class="print-toc__item"><a class="print-toc__link" href="#aranha-armadeira">Aranha-armadeira</a></li><li class="print-toc__item"><a class="print-toc__link" href="#oficina-de-compostagem">Oficina de compostagem</a></li><li class="print-toc__item"><a class="print-toc__link" href="#notas-da-oficina-de-compostagem">Notas da Oficina de Compostagem</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260809">20260809</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260810">20260810</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260811">20260811</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-11">████</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-12">█ ████ █████ █ ██████ ███ ███████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#dia-de-mutirao">Dia de #mutirão</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260812">20260812</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#irrigacao">#Irrigação</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-13">██████ ███ ████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260813">20260813</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#mudas-de-camu-camu-camucamu">Mudas de Camu-camu #camucamu</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260814">20260814</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-14">█████ █████ ███ █ ████████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#cuidados-com-a-cerca-viva">Cuidados com a cerca-viva</a></li><li class="print-toc__item"><a class="print-toc__link" href="#alguns-registros-da-horta">Alguns registros da horta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#caixa-de-ferramentas">Caixa de ferramentas …</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260815">20260815</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#consertos-em-marcenaria">Consertos em marcenaria</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-15">█████ ’ █ █████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260816">20260816</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#another-tasks-snapshot">Another tasks snapshot</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260817">20260817</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#irrigacao-do-saf-v1-agrofloresta">#Irrigação do SAF v1 #agrofloresta</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260818">20260818</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260819">20260819</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260821">20260821</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260822">20260822</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#o-dia-em-que-resolvemos-comecar-a-cuidar-do-galinheiro">O dia em que resolvemos começar a cuidar do galinheiro</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260823">20260823</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-16">“Sisteminha”, ███████ , ████ █ █ ███████████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260824">20260824</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-17">███ █████ ████████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-18">████████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260826">20260826</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260827">20260827</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#saf-dia-03-agrofloresta">SAF dia 03 #agrofloresta</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260828">20260828</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#agente-da-malaria">Agente da malária</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260829">20260829</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#saf-dia-04-agrofloresta">SAF dia 04 #agrofloresta</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260830">20260830</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#saf-dia-05-agrofloresta-irrigacao-v15">SAF Dia 05 #agrofloresta #Irrigação v1.5</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260831">20260831</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-19">██████ ████████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-20">██████ - ████ ██████ █████████████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#planta-que-brota-na-seca">Planta que brota na seca</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260901">20260901</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#banheiro-mucho-louco">Banheiro mucho louco</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260902">20260902</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260903">20260903</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-21">████ ███████████ ?</a></li><li class="print-toc__item"><a class="print-toc__link" href="#mais-tarefas">Mais tarefas</a></li><li class="print-toc__item"><a class="print-toc__link" href="#saf-dia-agrofloresta">SAF dia ? #agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-22">███████████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-23">███ ████ ████████ ████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-24">Paleta █████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260904">20260904</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#saf-dia-agrofloresta_1">SAF Dia ? #agrofloresta</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260905">20260905</a></li><li class="print-toc__item"><a class="print-toc__link" href="#conserto-da-caixa-dagua-segunda-tentativa">Conserto da caixa d’água – segunda tentativa</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-25">█████ ███ █ ████ █ ████████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260906">20260906</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#aula-de-ingles_2">Aula de inglês</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260907">20260907</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#mutirao">#Mutirão</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260908">20260908</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#verificando-o-nivel-de-submersao-da-bomba-dagua">Verificando o nível de submersão da bomba d’água</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-26">█████ Mutirão</a></li><li class="print-toc__item"><a class="print-toc__link" href="#aproveitando-a-gravidade">Aproveitando a gravidade</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260909">20260909</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#organizacao">Organização</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260910">20260910</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#cuidados">Cuidados</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260911">20260911</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#o-galo-morreu">O galo morreu</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260912">20260912</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#gerenciador-de-agrofloresta">Gerenciador de #agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#um-pouco-sobre-a-agrofloresta">Um pouco sobre a #agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-27">█████ ███ ██ ████████ ███ █ ████████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260912_1">20260912</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#panos-do-banheiro-seco">Panos do banheiro seco</a></li><li class="print-toc__item"><a class="print-toc__link" href="#epoca-de-caju">Época de caju</a></li><li class="print-toc__item"><a class="print-toc__link" href="#a-galinha-de-3-patas">A galinha de 3 patas</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260913">20260913</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260915">20260915</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260916">20260916</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260918">20260918</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260919">20260919</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260920">20260920</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260922">20260922</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260923">20260923</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-28">██████████ ██ ████ ███</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-29">███████████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#fundo-do-lago">Fundo do lago</a></li><li class="print-toc__item"><a class="print-toc__link" href="#plantas-reagindo-ao-cuidado-agrofloresta">Plantas reagindo ao cuidado #agrofloresta</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#2060924">2060924</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#cercando-a-horta">Cercando a horta …</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260925">20260925</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#fuga-das-galinhas">Fuga das galinhas</a></li><li class="print-toc__item"><a class="print-toc__link" href="#peixes-em-crise-existencial">Peixes em crise existencial</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-30">█████ Mutirão ██ █████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260927">20260927</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#bolo-de-pupunha">Bolo de pupunha</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260928">20260928</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#compostando-papel-higienico">Compostando papel higiênico</a></li><li class="print-toc__item"><a class="print-toc__link" href="#chuva">Chuva</a></li><li class="print-toc__item"><a class="print-toc__link" href="#chicken">Chicken</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20260929">20260929</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20260930">20260930</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#horta">Horta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-31"># █████ #Mutirão</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261004">20261004</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-32">███ ███████ ██ ████████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#a-janela">A janela</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-33">███ █████ █ ███ escrever</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261005">20261005</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#volta-no-saf-agrofloresta">Volta no SAF #agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#floresta-de-varzea">Floresta de várzea</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261007">20261007</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#resgatando-patinhos">Resgatando patinhos</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261012">20261012</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-34">████ ███████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-35"># ████ █ ███ █████████████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261013">20261013</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-36">███████ ███ ███ ████ █████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#linhas-de-4-bailarinas-agrofloresta-irrigacao">Linhas de 4 bailarinas #agrofloresta #irrigação</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261014">20261014</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261015">20261015</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261017">20261017</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-37">Eixos da █████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-38">█████ e o Nego Bispo</a></li><li class="print-toc__item"><a class="print-toc__link" href="#minha-apresentacao">Minha apresentação</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261018">20261018</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-39">Enquanto █████ e estudantes entrevistavam █████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#chuva_1">Chuva</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-40">████ - ███████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#intermissao">Intermissão</a></li><li class="print-toc__item"><a class="print-toc__link" href="#gestao-de-residuos">Gestão de resíduos</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261020">20261020</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-41">██████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-42">████ ██</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-43">████████</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-44">███ ████████████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#vivencia-do-final-de-semana">Vivência do final de semana</a></li><li class="print-toc__item"><a class="print-toc__link" href="#gambiarra-do-tanque-de-peixes-aerador">Gambiarra do tanque de peixes: aerador</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-45">█ # ████ ██ ███ ██████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261022">20261022</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-46">████ ██ ████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-47">████ ██████ █████ █████ █████ ████ , ███</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-48">████████</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-49">███████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-50">████████</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-51">███████ ██ ██████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#manifestacoes">Manifestações</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#luau">Luau</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261025">20261025</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-52">███ , ██ ███████ ████ █ █ █████ ██</a></li><li class="print-toc__item"><a class="print-toc__link" href="#saf-hoje-agrofloresta">SAF hoje #agrofloresta</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261027">20261027</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#another-dragon">Another dragon</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-53"># ████ █████ ███</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261026">20261026</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#fazendo-colorau">Fazendo colorau</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261027_1">20261027</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#varzea-novamente">Várzea novamente</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261028">20261028</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#novo-airao-1">Novo Airão 1</a></li><li class="print-toc__item"><a class="print-toc__link" href="#auto-analise">Auto análise</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261030">20261030</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261031">20261031</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-54">█████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-55">███████ ██ █████████ █ █████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261101">20261101</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#another-sunrise">Another sunrise</a></li><li class="print-toc__item"><a class="print-toc__link" href="#manifestacoes_1">Manifestações</a></li><li class="print-toc__item"><a class="print-toc__link" href="#another-meeting-desta-vez-sobre-a-escola-com-gente-da-vizinhanca">Another meeting, desta vez sobre a escola, com gente da vizinhança …</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261102">20261102</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-56"># ████</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-57">████ ██ ██</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261103">20261103</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-58"># ████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261104">20261104</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tanque-de-peixes">Tanque de peixes</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261105">20261105</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#1">1</a></li><li class="print-toc__item"><a class="print-toc__link" href="#2">2</a></li><li class="print-toc__item"><a class="print-toc__link" href="#3">3</a></li><li class="print-toc__item"><a class="print-toc__link" href="#4">4</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#livros-comecadosterminados">Livros começados/terminados</a></li><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-59">████ - ███████</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#censored-heading-60">█████</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261107">20261107</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">Thoughts (46)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#thought-1">█████ ███ ██ ████ , ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-2">██████ ████████ ███ ██████ ███ ██████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-3">Educação Ambiental – ██████████ █████████ –...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-4">█ ████ ███ ██ █████ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-5">The issue is always the same...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-6">█ ██ ██ ███ ██████ ...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-7">█ ███████ █████ ██████ █ ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-8">Para mim, a solução geral está...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-9">Ética do abandono. ██ █████ █████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-10">██████ █ ███████ ███ ███████ ███...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-11">█ ████ ██ █████ ███ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-12">Estava era precisando mesmo do meu...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-13">Não é fácil se reinventar, requer...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-14">OK one thing I need to...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-15">Não é preciso ser útil, só...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-16">██ ███████ ███ ███ ██████ █████████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-17">Acho que não dá pra consertar...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-18">Eu não quero fazer nada que...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-19">█ # ███████ ██ ███████ ███...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-20">** █████ █ ████ ** █████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-21">█████ ███████ ████ ██ ██████ ███...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-22">████ ███ █████ █ ████████ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-23">A FESTA É AQUI! █████ ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-24">███ ███ ███████ ██ █████ ...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-25">█████████ █████ ████████ ██ ████████ ...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-26">█ █████ █████ █ ██ █████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-27">Salvar a si mesmo! ████ ███████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-28">████ ██ ███████ ██ ███ ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-29">████ █████████ ███ ██ ███████ ███...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-30">███ █ █████ ; ███ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-31">█ ██ ██ ████████ ██ █████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-32">██████ - ███ ███ , ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-33">██ , ████ ████ █ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-34">█████ ███ █████ ███████████████ ███ ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-35">████ ███████ ████ ██ ███████ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-36">O SAF precisa ser um lugar...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-37">O texto todo poderia realmente ser...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-38">███████ ███████ █████ ███ ██ ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-39">I want to swallow many more...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-40">█ █████ █ ███ ████ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-41">████ ███ ████ █ ███ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-42">Na verdade, não se trata de...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-43">I always wake up with this...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-44">Na verdade, acho que somos nós...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-45">█████ ███ ██ ████████ ██ ████████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#thought-46">Precisamos falar sobre paternalismo. Queremos salvar...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">Tags (21)</span><ul><li class="print-toc__item"><span class="print-toc__label">#agrofloresta (22)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-1">Para poder “fechar a conta”, tem...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-2">OK the agroforest. Apart from the...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-3">Podamos um pouco os margaridões. agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-4">Forma de organizar as árvores de...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-5">Ontem “terminamos” o SAF, hoje voltamos...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-6">ESPECÍFICOS DO LOCAL agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-7">Estou querendo agora começar um outro...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-8">███████ █████ █ ███ agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-9">Irrigação do SAF v1 agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-10">SAF dia 03 agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-11">SAF dia 04 agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-12">SAF Dia 05 agrofloresta Irrigação v1.5</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-13">SAF dia ? agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-14">SAF Dia ? agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-15">Gerenciador de agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-16">Um pouco sobre a agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-17">Aqui se vê o SAF bem...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-18">███████ inspecionando a bailarina zoada. agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-19">Plantas reagindo ao cuidado agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-20">Volta no SAF agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-21">Linhas de 4 bailarinas agrofloresta irrigação</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-agrofloresta-22">SAF hoje agrofloresta</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#ArrancamentoDeToco (4)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-arrancamentodetoco-1">OK we continued the ADT therapy...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-arrancamentodetoco-2">Quando começamos a arrancar esses tocos...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-arrancamentodetoco-3">Melhor mesmo é ir fazer a...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-arrancamentodetoco-4">Encontrei cacos de cerâmica enquanto estava...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#art (2)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-art-1">O sangue do pato respingou na...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-art-2">Às vezes é melhor chamar de...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#beautiful (8)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-beautiful-1">There was a rainbow by the...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-beautiful-2">Peeling beautiful</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-beautiful-3">beautiful</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-beautiful-4">E esses passarinhos dentro do galinheiro...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-beautiful-5">A vista do amanhecer é sempre...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-beautiful-6">Dawn of 20260811. beautiful</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-beautiful-7">Irrigation is so beautiful irrigação</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-beautiful-8">Mais um nascer do sol beautiful.</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#camucamu (1)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-camucamu-1">Mudas de Camu-camu camucamu</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#culinária (5)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-culinária-1">I made cake with the banana...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-culinária-2">This seed tastes like a mix...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-culinária-3">Dicas de culinária: beldroega e jambu...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-culinária-4">███ ██ ████████ █ █████ ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-culinária-5">Fiz um bolo de pupunha que...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#ea (2)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-ea-1">Porém, mais que nada, é uma...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-ea-2">█████ ██ █ ███████ █ ████...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#englishclass (6)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-englishclass-1">Vieram um monte de crianças, creio...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-englishclass-2">E o tal curso de inglês...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-englishclass-3">Aula de inglês englishclass</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-englishclass-4">The class of questions englishclass</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-englishclass-5">Boa ideia: desenho e realidade. englishclass</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-englishclass-6">Mais uma aula de inglês ...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#gambiarra (2)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-gambiarra-1">At this part of the cycle...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-gambiarra-2">Bom, mas ficou show o corredor...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#gergelim (2)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-gergelim-1">O Gergelim fica arrancando seus bichos-de-pé...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-gergelim-2">gergelim</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#hippie (1)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-hippie-1">Also as a good hippie, I...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#invisível (2)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-invisível-1">The unseen quietly sustains the whole...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-invisível-2">invisível</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#Irrigação (8)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-irrigação-1">Irrigação</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-irrigação-2">Irrigação do SAF v1 agrofloresta</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-irrigação-3">SAF Dia 05 agrofloresta Irrigação v1.5</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-irrigação-4">Irrigation is so beautiful irrigação</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-irrigação-5">Imagem do SAF no dia 20260904...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-irrigação-6">Depois de roçar o SAF, foi...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-irrigação-7">Andou chovendo bastante 🌧️🌧️🌧️ por esses...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-irrigação-8">Linhas de 4 bailarinas agrofloresta irrigação</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#leisure (3)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-leisure-1">Went for a ride on a...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-leisure-2">██, ████ █ █████ ███ ███...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-leisure-3">Ontem assistimos a um filme pela...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#lixo (2)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-lixo-1">█ ██████ ████████ ███████ █ ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-lixo-2">█████ ██ █ ███████ █ ████...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#me (4)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-me-1">19:00 e já estou tão cansado...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-me-2">Tentei ir arrancar toco, mas o...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-me-3">Ironicamente, fiquei com a tarefa de...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-me-4">Eu não quero fazer nada que...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#mutirão (7)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-mutirão-1">Chegamos antes das 08:00, tinha cuzcuz...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-mutirão-2">Hoje rolou mutirão. De manhã limpando...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-mutirão-3">Dia de mutirão</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-mutirão-4">Mutirão</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-mutirão-5">Dia de mutirão█████. Foi muito legal...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-mutirão-6">Construção do galinheiro ██ █████ █████mutirão</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-mutirão-7">█████Mutirão</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#politics (2)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-politics-1">Esse esforço de ensinar autonomia não...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-politics-2">A última coisa que me marcou...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#SAF (1)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-saf-1">Bom, acho que consegui cuidar um...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#tasks (4)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-tasks-1">tasks</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-tasks-2">Mais um snapshot de tarefas. tasks</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-tasks-3">Primeira reunião de tarefas do ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-tasks-4">A evolução das nossas tarefas ...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">#tucano (2)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#tag-tucano-1">tucano</a></li><li class="print-toc__item"><a class="print-toc__link" href="#tag-tucano-2">O Tucano aproveitou o vazamento da...</a></li></ul></li></ul></li><li class="print-toc__item"><span class="print-toc__label">🤖 〰〰〰〰 (10)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#llm-1">Não é “querer o bem”. É...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#llm-2">Não se resolve pedindo “mais consciência”...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#llm-3">Cuidado silencioso pode virar autoridade moral...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#llm-4">Documentação é cuidado transferível Boa documentação...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#llm-5">Autonomy is the ability of making...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#llm-6">[…] pesquisadores, ONGs, missionários, técnicos, turistas...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#llm-7">[…] ███ ████████ ██████ ██ █████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#llm-8">[…] ██ ██████ ███████████ █████████████ ...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#llm-9">██ ██████████████ : █████████ ███████████ ███...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#llm-10">Para Nêgo Bispo, educação significa moldar...</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">Big questions (17)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-1">Mixed messages here. Do plants compete...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-2">███ ██ █ █████ ██ ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-3">██ ███ █████ ███ ████████ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-4">████ █ ████████████ ██ ███ ██████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-5">██ ██ ████████████ █████████████ , ████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-6">██ ███████ ██ █ ███ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-7">██ █████ ███████████ ███ █ ███████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-8">█ ███ ██ ███████ █████████ █████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-9">█ ███ ███ ██ ██ ███████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-10">████ █████ ████████ ██████ ?</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-11">██ █████████ ██ ███████ ?</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-12">█ ███ █████████ ██ ███████ ?</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-13">█ ███ █████ ███████ ?</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-14">████ ███ ██ ███████ █████████████ ██...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-15">████ █████ ███ ███ ██ ██████...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-16">É tua luta ou é a...</a></li><li class="print-toc__item"><a class="print-toc__link" href="#bigquestion-17">███ ███ ██████ ██████████ ██ ████...</a></li></ul></li></ul></nav>
   <article class="markdown-body">
-  <p class="convnote">Converted from agrofloresta0.md in 2026-11-11 18:33:46</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="119" style="font-size:2.400rem">não</span>
+  <p class="convnote">Converted from agrofloresta0.md in 2026-11-26 16:24:17</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="119" style="font-size:2.400rem">não</span>
 <span class="word-cloud__word" data-count="40" style="font-size:1.521rem">saf</span>
 <span class="word-cloud__word" data-count="34" style="font-size:1.426rem">dia</span>
 <span class="word-cloud__word" data-count="33" style="font-size:1.409rem">plantas</span>
@@ -4736,22 +4782,22 @@ Total                  112         8        19             39    178
     <p class="reader-dialog__shortcuts">Scroll: PgUp / PgDn · Home / End</p>
   </div>
 </dialog>
-<dialog class="reader-dialog image-viewer" id="image-viewer" data-dialog data-image-viewer aria-labelledby="image-viewer-title">
-  <div class="reader-dialog__panel">
-    <header class="reader-dialog__header">
-      <h2 class="reader-dialog__title" id="image-viewer-title">Image gallery</h2>
-      <button type="button" class="reader-dialog__button reader-dialog__close" data-dialog-close aria-label="Close" aria-keyshortcuts="Escape">X<span class="keyboard-hint"> (Esc)</span></button>
-    </header>
-    <div class="reader-dialog__content image-viewer__body"><div class="image-viewer__stage">
-    <button type="button" class="reader-dialog__button image-viewer__button image-viewer__prev" data-viewer-prev aria-label="Previous image" aria-keyshortcuts="ArrowLeft">◀</button>
-    <a class="image-viewer__link" target="_blank" rel="noopener noreferrer" aria-label="Open image in a new tab">
-      <img class="image-viewer__image" alt="">
-    </a>
-    <button type="button" class="reader-dialog__button image-viewer__button image-viewer__next" data-viewer-next aria-label="Next image" aria-keyshortcuts="ArrowRight">▶</button>
-    <div class="image-viewer__caption" aria-live="polite"></div>
-  </div></div>
-    
-  </div>
+<dialog aria-labelledby="image-viewer-title" class="reader-dialog image-viewer" data-dialog="" data-image-viewer="" id="image-viewer">
+<div class="reader-dialog__panel">
+<header class="reader-dialog__header">
+<h2 class="reader-dialog__title" id="image-viewer-title">Media gallery</h2>
+<button aria-keyshortcuts="Escape" aria-label="Close" class="reader-dialog__button reader-dialog__close" data-dialog-close="" type="button">X<span class="keyboard-hint"> (Esc)</span></button>
+</header>
+<div class="reader-dialog__content image-viewer__body"><div class="image-viewer__stage">
+<button aria-keyshortcuts="ArrowLeft" aria-label="Previous media" class="reader-dialog__button image-viewer__button image-viewer__prev" data-viewer-prev="" type="button">◀</button>
+<a aria-label="Open image in a new tab" class="image-viewer__link" rel="noopener noreferrer" target="_blank">
+<img alt="" class="image-viewer__image"/>
+</a>
+<video aria-keyshortcuts="Space" class="image-viewer__video" controls="" hidden="" playsinline="" preload="metadata" tabindex="0"></video>
+<button aria-keyshortcuts="ArrowRight" aria-label="Next media" class="reader-dialog__button image-viewer__button image-viewer__next" data-viewer-next="" type="button">▶</button>
+<div aria-live="polite" class="image-viewer__caption"></div>
+</div></div>
+<p class="reader-dialog__shortcuts">Previous / next: ← / → · Video play / pause: Space</p></div>
 </dialog>
 <script>
 window.readerDialogs = (() => {
@@ -4784,7 +4830,11 @@ window.readerDialogs = (() => {
       onClose();
       if (opener?.isConnected && (!stack.length || stack.at(-1).contains(opener))) {
         const focusTarget = opener;
-        setTimeout(() => focusTarget.focus({preventScroll: true}), 0);
+        setTimeout(() => {
+          if (!dialog.open && (!stack.length || stack.at(-1).contains(focusTarget))) {
+            focusTarget.focus({preventScroll: true});
+          }
+        }, 0);
       }
     });
     dialog.addEventListener('cancel', event => {
@@ -4889,31 +4939,68 @@ window.readerDialogs = (() => {
 </script>
 <script>
 (function () {
+  const inlineVideos = Array.from(document.querySelectorAll('article video'));
+  if (inlineVideos.length) {
+    const visibility = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting || entry.intersectionRatio === 0) entry.target.pause();
+      });
+    });
+    inlineVideos.forEach(video => visibility.observe(video));
+  }
   const triggers = Array.from(document.querySelectorAll('.media-open'));
   const viewer = document.querySelector('[data-image-viewer]');
   if (!triggers.length || !viewer) return;
 
   const imageLink = viewer.querySelector('.image-viewer__link');
   const image = viewer.querySelector('.image-viewer__image');
+  const video = viewer.querySelector('.image-viewer__video');
   const caption = viewer.querySelector('.image-viewer__caption');
   const prevButton = viewer.querySelector('[data-viewer-prev]');
   const nextButton = viewer.querySelector('[data-viewer-next]');
   const modal = window.readerDialogs.register(viewer, {onClose() {
+    clearVideo();
     image.removeAttribute('src');
     imageLink.removeAttribute('href');
   }});
   let currentIndex = 0;
 
+  function clearVideo() {
+    video.pause();
+    video.removeAttribute('src');
+    video.removeAttribute('poster');
+    video.replaceChildren();
+    video.load();
+  }
+
   function show(index) {
     currentIndex = (index + triggers.length) % triggers.length;
     const trigger = triggers[currentIndex];
-    const source = trigger.querySelector('img');
+    const source = trigger.closest('figure').querySelector('img, video');
     if (!source) return;
-    const imageSource = source.currentSrc || source.src;
-    image.src = imageSource;
-    image.alt = source.alt || '';
-    image.title = source.title;
-    imageLink.href = imageSource;
+    const mediaHadFocus = document.activeElement === video || document.activeElement === imageLink;
+    clearVideo();
+    const isVideo = source.tagName === 'VIDEO';
+    video.hidden = !isVideo;
+    video.toggleAttribute('data-dialog-initial-focus', isVideo);
+    imageLink.hidden = isVideo;
+    if (isVideo) {
+      source.pause();
+      if (source.getAttribute('src')) video.src = source.src;
+      if (source.poster) video.poster = source.poster;
+      for (const child of source.querySelectorAll('source, track')) {
+        video.append(child.cloneNode(true));
+      }
+      video.setAttribute('aria-label', source.getAttribute('aria-label') || 'Video');
+      video.title = source.title;
+      video.load();
+    } else {
+      const imageSource = source.currentSrc || source.src;
+      image.src = imageSource;
+      image.alt = source.alt || '';
+      image.title = source.title;
+      imageLink.href = imageSource;
+    }
     if (trigger.dataset.viewerCaption) {
       caption.textContent = trigger.dataset.viewerCaption;
       caption.dataset.empty = 'false';
@@ -4921,10 +5008,12 @@ window.readerDialogs = (() => {
       caption.textContent = 'no caption';
       caption.dataset.empty = 'true';
     }
+    if (viewer.open && mediaHadFocus) (isVideo ? video : imageLink).focus({preventScroll: true});
   }
 
   triggers.forEach(function (trigger, index) {
     trigger.addEventListener('click', function () {
+      inlineVideos.forEach(video => video.pause());
       show(index);
       modal.open(trigger);
     });
@@ -4932,13 +5021,23 @@ window.readerDialogs = (() => {
 
   prevButton.addEventListener('click', function () { show(currentIndex - 1); });
   nextButton.addEventListener('click', function () { show(currentIndex + 1); });
+  function playbackKey(event) {
+    if (event.key !== ' ' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.type !== 'keydown' || event.repeat) return;
+    if (video.paused) {
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') console.warn('Video playback failed:', error);
+      });
+    } else video.pause();
+  }
+  // Capture before native controls so one Space press cannot toggle twice.
+  for (const type of ['keydown', 'keyup']) video.addEventListener(type, playbackKey, true);
 })();
 </script>
 <script>
-(function () {
-  const asides = document.querySelectorAll('aside[sarcastic]');
-  if (!asides.length) return;
-
+(() => {
   function seededRandom(seed) {
     let state = seed >>> 0;
     return function () {
@@ -4950,6 +5049,22 @@ window.readerDialogs = (() => {
     };
   }
 
+  function hashText(text, seed = 2166136261) {
+    let hash = seed;
+    for (const character of text) {
+      hash = Math.imul(hash ^ character.codePointAt(0), 16777619);
+    }
+    return hash >>> 0;
+  }
+  window.readerRandom = {seededRandom, hashText};
+})();
+</script>
+<script>
+(function () {
+  const asides = document.querySelectorAll('aside[sarcastic]');
+  if (!asides.length) return;
+  const {seededRandom, hashText} = window.readerRandom;
+
   asides.forEach(function (aside, asideIndex) {
     const style = getComputedStyle(aside);
     const probability = Math.min(1, Math.max(0,
@@ -4958,11 +5073,7 @@ window.readerDialogs = (() => {
       Number.parseFloat(style.getPropertyValue('--sarcastic-jitter-amount')) || 0));
     if (!probability || !amount) return;
 
-    let seed = 2166136261 ^ asideIndex;
-    for (const character of aside.textContent) {
-      seed ^= character.codePointAt(0);
-      seed = Math.imul(seed, 16777619);
-    }
+    const seed = hashText(aside.textContent, 2166136261 ^ asideIndex);
     const random = seededRandom(seed);
     const walker = document.createTreeWalker(aside, NodeFilter.SHOW_TEXT, {
       acceptNode: function (node) {
@@ -5079,6 +5190,7 @@ window.readerDialogs = (() => {
 </script>
 <script>
 (function () {
+  const {seededRandom, hashText} = window.readerRandom;
   const configuredSeed = 1380533316 >>> 0;
   const markCount = 9;
   const baseSize = 144;
@@ -5089,24 +5201,6 @@ window.readerDialogs = (() => {
     [-10, 18], [25, -12], [62, 10], [108, 28], [8, 62],
     [45, 52], [84, 68], [26, 110], [70, 112]
   ];
-
-  function mulberry32(seed) {
-    return function () {
-      let value = seed += 0x6D2B79F5;
-      value = Math.imul(value ^ value >>> 15, value | 1);
-      value ^= value + Math.imul(value ^ value >>> 7, value | 61);
-      return ((value ^ value >>> 14) >>> 0) / 4294967296;
-    };
-  }
-
-  function hashText(text) {
-    let hash = 2166136261;
-    for (let index = 0; index < text.length; index += 1) {
-      hash ^= text.charCodeAt(index);
-      hash = Math.imul(hash, 16777619);
-    }
-    return hash >>> 0;
-  }
 
   function clampChannel(value) {
     return Math.max(0, Math.min(255, Math.round(value)));
@@ -5123,7 +5217,7 @@ window.readerDialogs = (() => {
       const boxSeed = (
         activeSeed ^ Math.imul(boxIndex + 1, 0x9E3779B1) ^ contentSeed
       ) >>> 0;
-      const random = mulberry32(boxSeed);
+      const random = seededRandom(boxSeed);
       const pattern = document.createElement('span');
       pattern.className = 'bigquestion-pattern';
       pattern.setAttribute('aria-hidden', 'true');
@@ -5156,4 +5250,5 @@ window.readerDialogs = (() => {
   renderBigQuestionPatterns(configuredSeed);
 })();
 </script>
+
 </body></html>
