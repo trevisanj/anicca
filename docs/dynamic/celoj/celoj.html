@@ -1765,6 +1765,8 @@ button.heading-menu__label {
 }
 
 aside[daime] {
+  position:relative;
+  overflow:visible;
   --daime-gutter:clamp(30px, 6vw, 48px);
   margin:1.6em 0;
   border:var(--daime-gutter) solid transparent;
@@ -1772,19 +1774,36 @@ aside[daime] {
   min-width:0;
   min-height:calc(var(--daime-gutter) * 2 + 1em);
   background:var(--bg);
-  /* A single sliced background continues through printed page fragments.
-     Chromium repeats border-image corners over continuation text instead. */
-  background-origin:border-box;
-  background-size:100% 100%;
-  background-repeat:no-repeat;
   color:var(--fg);
   box-decoration-break:slice;
   -webkit-box-decoration-break:slice;
 }
+aside[daime]::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  left:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-left, 0px)));
+  right:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-right, 0px)));
+  top:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-y, 0px)));
+  bottom:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-y, 0px)));
+  background-image:var(--daime-art);
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
 aside[daime] > :first-child { margin-top:0; }
 aside[daime] > :last-child { margin-bottom:0; }
 @media print {
-  aside[daime] { --daime-gutter:10mm; }
+  aside[daime] {
+    --daime-gutter:10mm;
+    /* The same SVG remains a sliced background for multipage printing. */
+    background-image:var(--daime-art);
+    background-origin:border-box;
+    background-size:calc(100% + var(--daime-bleed-left) + var(--daime-bleed-right))
+      calc(100% + 2 * var(--daime-bleed-y));
+    background-position:calc(-1 * var(--daime-bleed-left)) calc(-1 * var(--daime-bleed-y));
+    background-repeat:no-repeat;
+  }
+  aside[daime]::before { display:none; }
 }
 
 pre { line-height: 125%; }
@@ -2047,86 +2066,86 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <main>
   <nav aria-label="Table of contents" class="print-toc"><p class="print-toc__title">Contents</p><ul class="print-toc__tree"><li class="print-toc__item"><a class="print-toc__link" href="#blog-to-santo-daime">Blog to Santo Daime</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#20261112">20261112</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261114">20261114</a></li><li class="print-toc__item"><a class="print-toc__link" href="#26261115">26261115</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261116">20261116</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#a-frequencia-mais-elevada">A frequência mais elevada</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261117">20261117</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#a-nave-do-dia">A nave do dia</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261118">20261118</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261119">20261119</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261121">20261121</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261122">20261122</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261123">20261123</a></li></ul></li></ul></nav>
   <article class="markdown-body">
-  <p class="convnote">Converted from celoj.md in 2026-11-27 09:51:13</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="36" style="font-size:2.400rem">não</span>
-<span class="word-cloud__word" data-count="11" style="font-size:1.493rem">mesmo</span>
-<span class="word-cloud__word" data-count="8" style="font-size:1.328rem">agora</span>
-<span class="word-cloud__word" data-count="8" style="font-size:1.328rem">daime</span>
-<span class="word-cloud__word" data-count="8" style="font-size:1.328rem">pouco</span>
-<span class="word-cloud__word" data-count="7" style="font-size:1.266rem">coisas</span>
-<span class="word-cloud__word" data-count="7" style="font-size:1.266rem">medo</span>
-<span class="word-cloud__word" data-count="6" style="font-size:1.200rem">dia</span>
-<span class="word-cloud__word" data-count="6" style="font-size:1.200rem">força</span>
-<span class="word-cloud__word" data-count="6" style="font-size:1.200rem">lixo</span>
-<span class="word-cloud__word" data-count="5" style="font-size:1.128rem">acho</span>
-<span class="word-cloud__word" data-count="5" style="font-size:1.128rem">bom</span>
-<span class="word-cloud__word" data-count="5" style="font-size:1.128rem">depois</span>
-<span class="word-cloud__word" data-count="5" style="font-size:1.128rem">pessoas</span>
-<span class="word-cloud__word" data-count="5" style="font-size:1.128rem">vai</span>
-<span class="word-cloud__word" data-count="5" style="font-size:1.128rem">verdade</span>
-<span class="word-cloud__word" data-count="5" style="font-size:1.128rem">vida</span>
-<span class="word-cloud__word" data-count="5" style="font-size:1.128rem">vou</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">adianta</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">claro</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">energia</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">fazendo</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">ficar</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">forma</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">forte</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">joão</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">preciso</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">realmente</span>
-<span class="word-cloud__word" data-count="4" style="font-size:1.048rem">sei</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">assim</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">bem</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">dona</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">estudo</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">fazer</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">feitio</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">fica</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">jaime</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">litros</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">meio</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">melhor</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">muitos</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">noites</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">nunca</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">parte</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">poder</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">quero</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">robson</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">semana</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">sim</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">talvez</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">trabalho</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">vergonha</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">viver</span>
-<span class="word-cloud__word" data-count="3" style="font-size:0.957rem">vítor</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">acordei</span>
+  <p class="convnote">Converted from celoj.md in 2026-11-27 15:05:46</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="40" style="font-size:2.400rem">não</span>
+<span class="word-cloud__word" data-count="12" style="font-size:1.497rem">mesmo</span>
+<span class="word-cloud__word" data-count="9" style="font-size:1.351rem">daime</span>
+<span class="word-cloud__word" data-count="9" style="font-size:1.351rem">pouco</span>
+<span class="word-cloud__word" data-count="8" style="font-size:1.296rem">agora</span>
+<span class="word-cloud__word" data-count="8" style="font-size:1.296rem">dia</span>
+<span class="word-cloud__word" data-count="7" style="font-size:1.239rem">coisas</span>
+<span class="word-cloud__word" data-count="7" style="font-size:1.239rem">força</span>
+<span class="word-cloud__word" data-count="7" style="font-size:1.239rem">medo</span>
+<span class="word-cloud__word" data-count="6" style="font-size:1.177rem">depois</span>
+<span class="word-cloud__word" data-count="6" style="font-size:1.177rem">lixo</span>
+<span class="word-cloud__word" data-count="6" style="font-size:1.177rem">vida</span>
+<span class="word-cloud__word" data-count="6" style="font-size:1.177rem">vou</span>
+<span class="word-cloud__word" data-count="5" style="font-size:1.109rem">acho</span>
+<span class="word-cloud__word" data-count="5" style="font-size:1.109rem">bom</span>
+<span class="word-cloud__word" data-count="5" style="font-size:1.109rem">pessoas</span>
+<span class="word-cloud__word" data-count="5" style="font-size:1.109rem">vai</span>
+<span class="word-cloud__word" data-count="5" style="font-size:1.109rem">verdade</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">adianta</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">claro</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">energia</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">fazendo</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">ficar</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">forma</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">forte</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">joão</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">litros</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">preciso</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">realmente</span>
+<span class="word-cloud__word" data-count="4" style="font-size:1.035rem">sei</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">acordei</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">assim</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">bem</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">chegar</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">coisa</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">dona</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">estudo</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">fazer</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">feitio</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">fica</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">jaime</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">meio</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">melhor</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">muitos</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">noites</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">nunca</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">parte</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">poder</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">queria</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">quero</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">robson</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">sabe</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">semana</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">sempre</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">sim</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">talvez</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">tomar</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">trabalho</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">vergonha</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">vez</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">viver</span>
+<span class="word-cloud__word" data-count="3" style="font-size:0.950rem">vítor</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">alegria</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">aprovação</span>
+<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">apurado</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">aqui</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">aquieta</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">boas</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">cara</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">coisa</span>
+<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">cheio</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">coluna</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">começou</span>
+<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">copo</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">corpo</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">defender</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">duas</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">ensinar</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">entender</span>
 <span class="word-cloud__word" data-count="2" style="font-size:0.850rem">erro</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">espiritual</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">existir</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">falar</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">fiz</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">folha</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">fosse</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">frequência</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">gleison</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">grande</span>
-<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">hoje</span></div></section><div class="text-boundary" role="separator" aria-label="Begin text"><span>///// BEGIN text /////</span><span aria-hidden="true">////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////</span></div><header class="article-header"><img alt="" class="article-header__logo" src="celoj.logo.png" title="celoj.logo.png"/><h1 id="blog-to-santo-daime">Blog to Santo Daime</h1></header>
+<span class="word-cloud__word" data-count="2" style="font-size:0.850rem">espiritual</span></div></section><div class="text-boundary" role="separator" aria-label="Begin text"><span>///// BEGIN text /////</span><span aria-hidden="true">////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////</span></div><header class="article-header"><img alt="" class="article-header__logo" src="celoj.logo.png" title="celoj.logo.png"/><h1 id="blog-to-santo-daime">Blog to Santo Daime</h1></header>
 <div class="terminal-comment">// <strong>OBS: Por que um dragão?</strong> Bom, alguns tentam matá-los; outros digeri-los até a aniquilação; já há os que fazem as pazes e se tornam amigos dos seus dragões interiores.</div>
 <h2 id="20261112">20261112</h2>
 <p>Então decidi ir no Daime aqui em Porto Velho. Vai ser amanhã. Ainda não sei se passo o dia trabalhando/lendo/estudando ou vou dar um rolê nessa cidade.</p>
@@ -2220,6 +2239,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <aside daime="daime">
 <p><span class="aside-opening-word"><span class="aside-initial" data-text-fragment="">O</span>k</span> digamos que esta vai ser a última viagem mesmo. Já está entrando a força.</p>
 </aside>
+<p>Então, neste dia eu acordei as 0700 e fui tomar um copo cheio da rapa do fundo de uma garrafa de 2 litros que havia no altar.</p>
+<p>Mas não parou por aí. Uns 15 minutos depois, eu pensei “ah, mas se não bater? Vou tomar mais um pouco pra garantir”, e tomei outro copo, desta vez do novo daime apurado.</p>
+<p>Neste dia, eu não havia ainda “entrado na força” como gostaria. Sabe de uma coisa? <big><big>A gente sempre sabe quando chegou onde queria chegar.</big></big></p>
+<p>Pois cheguei onde queria chegar. <big><big>Foi inacreditável.</big></big></p>
+<p>Não anotei muito porque, neste momento, estava vivendo mesmo.</p>
+<p>O que se seguiu foi a jornada mais intensa da minha vida. Gritei, recebi um hino e enxerguei como as palavras são cortantes. Vi a natureza conectando comigo como um tubo grosso e esverdeado se comunicando pela minha boca.</p>
 <aside daime="daime">
 <p>🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉
 🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉🐉</p>
@@ -2702,13 +2727,13 @@ window.readerDialogs = (() => {
     return geometry.isPointInPath(placed.leaf.path, local.x, local.y);
   }
 
-  function leafPlacer(width, height) {
+  function leafPlacer(width, height, bleed) {
     const c = placementPolicy.clearance;
     const regions = [
-      {left: c, top: c, right: width - c, bottom: gutter - c},
-      {left: c, top: height - gutter + c, right: width - c, bottom: height - c},
-      {left: c, top: c, right: gutter - c, bottom: height - c},
-      {left: width - gutter + c, top: c, right: width - c, bottom: height - c},
+      {left: -bleed.left + c, top: -bleed.y + c, right: width + bleed.right - c, bottom: gutter - c},
+      {left: -bleed.left + c, top: height - gutter + c, right: width + bleed.right - c, bottom: height + bleed.y - c},
+      {left: -bleed.left + c, top: -bleed.y + c, right: gutter - c, bottom: height + bleed.y - c},
+      {left: width - gutter + c, top: -bleed.y + c, right: width + bleed.right - c, bottom: height + bleed.y - c},
     ];
     const placed = [];
     return (leaf, matrix) => {
@@ -2770,7 +2795,7 @@ window.readerDialogs = (() => {
     return `<g class="daime-leaf-cluster">${drawing}</g>`;
   }
 
-  function edge(length, phase, random) {
+  function edge(length, phase) {
     const vines = ['a', 'c', 'b'];
     const count = Math.max(1, Math.round(length / segmentLength));
     const step = length / count;
@@ -2784,11 +2809,11 @@ window.readerDialogs = (() => {
     return drawing;
   }
 
-  function frame(width, height, colors, seed) {
+  function frame(width, height, colors, seed, bleed) {
     const horizontal = width - 2 * gutter;
     const vertical = height - 2 * gutter;
     const stream = index => seededRandom(seed ^ Math.imul(index + 1, 0x9E3779B1));
-    const place = leafPlacer(width, height);
+    const place = leafPlacer(width, height, bleed);
     const corners = ['', `translate(${width} 0) scale(-1 1)`,
       `translate(${width} ${height}) scale(-1 -1)`, `translate(0 ${height}) scale(1 -1)`]
       .map(turn => `<g transform="${turn}">${use('bend')}</g>`).join('');
@@ -2810,7 +2835,9 @@ window.readerDialogs = (() => {
         foliage += cluster(random, center.x, center.y, turn, place);
       }
     });
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+    const canvasWidth = width + bleed.left + bleed.right;
+    const canvasHeight = height + 2 * bleed.y;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasWidth}" height="${canvasHeight}" viewBox="${-bleed.left} ${-bleed.y} ${canvasWidth} ${canvasHeight}" preserveAspectRatio="none">
       <style>.leaf{fill:${colors.leaf}}.wood{fill:${colors.vine}}.cut{fill:${colors.paper}}
       .grain{fill:none;stroke:${colors.paper};stroke-width:.8;stroke-linecap:round}</style>
       <defs>${definitions}</defs>${corners}${vines}${foliage}
@@ -2824,15 +2851,25 @@ window.readerDialogs = (() => {
     const scale = border / gutter;
     const width = block.offsetWidth / scale;
     const height = block.offsetHeight / scale;
+    const rect = block.getBoundingClientRect();
+    const printing = window.matchMedia('print').matches;
+    // Enlarge only the decorative layer; authored spacing stays unchanged.
+    const bleed = {y: gutter,
+      left: printing ? gutter : Math.max(0, Math.min(gutter, rect.left / scale)),
+      right: printing ? gutter : Math.max(0, Math.min(gutter,
+        (document.documentElement.clientWidth - rect.right) / scale))};
     const colors = {
       leaf: style.getPropertyValue('--daime-leaf').trim(),
       vine: style.getPropertyValue('--daime-vine').trim(),
       paper: style.getPropertyValue('--bg').trim(),
     };
     const seed = hashText(block.getAttribute('data-pattern-seed') || block.textContent) ^ blocks.indexOf(block);
-    const key = JSON.stringify([width, height, colors, seed]);
+    const key = JSON.stringify([width, height, colors, seed, bleed]);
     if (cache.get(block) === key) return;
-    block.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(frame(width, height, colors, seed))}")`;
+    block.style.setProperty('--daime-bleed-left', `${bleed.left * scale}px`);
+    block.style.setProperty('--daime-bleed-right', `${bleed.right * scale}px`);
+    block.style.setProperty('--daime-bleed-y', `${bleed.y * scale}px`);
+    block.style.setProperty('--daime-art', `url("data:image/svg+xml,${encodeURIComponent(frame(width, height, colors, seed, bleed))}")`);
     cache.set(block, key);
   }
 
@@ -2848,6 +2885,7 @@ window.readerDialogs = (() => {
   });
   window.addEventListener('beforeprint', refresh);
   window.addEventListener('afterprint', schedule);
+  window.addEventListener('resize', schedule);
   window.matchMedia('print').addEventListener('change', refresh);
   document.fonts.ready.then(refresh);
   refresh();

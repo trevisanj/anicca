@@ -1765,6 +1765,8 @@ button.heading-menu__label {
 }
 
 aside[daime] {
+  position:relative;
+  overflow:visible;
   --daime-gutter:clamp(30px, 6vw, 48px);
   margin:1.6em 0;
   border:var(--daime-gutter) solid transparent;
@@ -1772,19 +1774,36 @@ aside[daime] {
   min-width:0;
   min-height:calc(var(--daime-gutter) * 2 + 1em);
   background:var(--bg);
-  /* A single sliced background continues through printed page fragments.
-     Chromium repeats border-image corners over continuation text instead. */
-  background-origin:border-box;
-  background-size:100% 100%;
-  background-repeat:no-repeat;
   color:var(--fg);
   box-decoration-break:slice;
   -webkit-box-decoration-break:slice;
 }
+aside[daime]::before {
+  content:"";
+  position:absolute;
+  pointer-events:none;
+  left:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-left, 0px)));
+  right:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-right, 0px)));
+  top:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-y, 0px)));
+  bottom:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-y, 0px)));
+  background-image:var(--daime-art);
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
 aside[daime] > :first-child { margin-top:0; }
 aside[daime] > :last-child { margin-bottom:0; }
 @media print {
-  aside[daime] { --daime-gutter:10mm; }
+  aside[daime] {
+    --daime-gutter:10mm;
+    /* The same SVG remains a sliced background for multipage printing. */
+    background-image:var(--daime-art);
+    background-origin:border-box;
+    background-size:calc(100% + var(--daime-bleed-left) + var(--daime-bleed-right))
+      calc(100% + 2 * var(--daime-bleed-y));
+    background-position:calc(-1 * var(--daime-bleed-left)) calc(-1 * var(--daime-bleed-y));
+    background-repeat:no-repeat;
+  }
+  aside[daime]::before { display:none; }
 }
 
 pre { line-height: 125%; }
@@ -2035,7 +2054,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <main>
   <nav aria-label="Table of contents" class="print-toc"><p class="print-toc__title">Contents</p><ul class="print-toc__tree"><li class="print-toc__item"><a class="print-toc__link" href="#gestao-de-residuos-vno_bs">Gestão de resíduos v.no_bs</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#organico">ORGÂNICO</a></li><li class="print-toc__item"><a class="print-toc__link" href="#nao-organico">NÃO-ORGÂNICO</a></li></ul></li></ul></nav>
   <article class="markdown-body">
-  <p class="convnote">Converted from gestao_de_residuos_no_bs.md in 2026-11-26 16:24:18</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="2" style="font-size:2.400rem">cidade</span>
+  <p class="convnote">Converted from gestao_de_residuos_no_bs.md in 2026-11-27 15:05:46</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="2" style="font-size:2.400rem">cidade</span>
 <span class="word-cloud__word" data-count="2" style="font-size:2.400rem">composteira</span>
 <span class="word-cloud__word" data-count="2" style="font-size:2.400rem">cozinha</span>
 <span class="word-cloud__word" data-count="2" style="font-size:2.400rem">galinhas</span>
