@@ -2047,7 +2047,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <main>
   <nav aria-label="Table of contents" class="print-toc"><p class="print-toc__title">Contents</p><ul class="print-toc__tree"><li class="print-toc__item"><a class="print-toc__link" href="#blog-to-santo-daime">Blog to Santo Daime</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#20261112">20261112</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261114">20261114</a></li><li class="print-toc__item"><a class="print-toc__link" href="#26261115">26261115</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261116">20261116</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#a-frequencia-mais-elevada">A frequência mais elevada</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261117">20261117</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#a-nave-do-dia">A nave do dia</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#20261118">20261118</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261119">20261119</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261121">20261121</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261122">20261122</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261123">20261123</a></li></ul></li></ul></nav>
   <article class="markdown-body">
-  <p class="convnote">Converted from celoj.md in 2026-11-26 16:26:39</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="36" style="font-size:2.400rem">não</span>
+  <p class="convnote">Converted from celoj.md in 2026-11-27 09:51:13</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="36" style="font-size:2.400rem">não</span>
 <span class="word-cloud__word" data-count="11" style="font-size:1.493rem">mesmo</span>
 <span class="word-cloud__word" data-count="8" style="font-size:1.328rem">agora</span>
 <span class="word-cloud__word" data-count="8" style="font-size:1.328rem">daime</span>
@@ -2651,6 +2651,8 @@ window.readerDialogs = (() => {
   const cache = new WeakMap();
   const use = (id, transform = '') => `<use href="#${id}" transform="${transform}"/>`;
   const clusterSize = {min: 2, max: 5};
+  const placementPolicy = {clearance: 3, maxCovered: .45, attempts: 64};
+  const geometry = document.createElement('canvas').getContext('2d');
 
   // Measure the original paths once; containment must follow the drawing,
   // rather than a second set of manually maintained leaf dimensions.
@@ -2660,39 +2662,112 @@ window.readerDialogs = (() => {
   measuring.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;width:0;height:0';
   measuring.setAttribute('aria-hidden', 'true');
   document.body.append(measuring);
-  const leaves = [...measuring.querySelectorAll('[id^="leaf-"]')].map(node => ({
-    id: node.id, bounds: node.getBBox(),
-  }));
+  const leaves = [...measuring.querySelectorAll('[id^="leaf-"]')].map(node => {
+    const bounds = node.getBBox();
+    const path = new Path2D(node.querySelector('.leaf').getAttribute('d'));
+    const samples = [];
+    // Sample filled silhouettes, not empty space in their bounding rectangles.
+    for (let row = 0; row < 10; row++) {
+      for (let column = 0; column < 24; column++) {
+        const point = new DOMPoint(bounds.x + (column + .5) * bounds.width / 24,
+          bounds.y + (row + .5) * bounds.height / 10);
+        if (geometry.isPointInPath(path, point.x, point.y)) samples.push(point);
+      }
+    }
+    return {id: node.id, bounds, path, samples};
+  });
   measuring.remove();
 
-  function cluster(random, x, y, availableWidth, availableHeight) {
-    const count = clusterSize.min + Math.floor(random() * (clusterSize.max - clusterSize.min + 1));
-    const direction = random() * 360;
+  function transformedBounds(bounds, matrix) {
     const points = [];
+    for (const dx of [0, bounds.width]) {
+      for (const dy of [0, bounds.height]) {
+        points.push(new DOMPoint(bounds.x + dx, bounds.y + dy).matrixTransform(matrix));
+      }
+    }
+    return {left: Math.min(...points.map(point => point.x)),
+      right: Math.max(...points.map(point => point.x)),
+      top: Math.min(...points.map(point => point.y)),
+      bottom: Math.max(...points.map(point => point.y))};
+  }
+
+  function intersects(a, b) {
+    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+  }
+
+  function covers(placed, point) {
+    const b = placed.bounds;
+    if (point.x < b.left || point.x > b.right || point.y < b.top || point.y > b.bottom) return false;
+    const local = point.matrixTransform(placed.inverse);
+    return geometry.isPointInPath(placed.leaf.path, local.x, local.y);
+  }
+
+  function leafPlacer(width, height) {
+    const c = placementPolicy.clearance;
+    const regions = [
+      {left: c, top: c, right: width - c, bottom: gutter - c},
+      {left: c, top: height - gutter + c, right: width - c, bottom: height - c},
+      {left: c, top: c, right: gutter - c, bottom: height - c},
+      {left: width - gutter + c, top: c, right: width - c, bottom: height - c},
+    ];
+    const placed = [];
+    return (leaf, matrix) => {
+      const bounds = transformedBounds(leaf.bounds, matrix);
+      const options = regions.flatMap(region => {
+        if (bounds.right - bounds.left > region.right - region.left ||
+            bounds.bottom - bounds.top > region.bottom - region.top) return [];
+        const dx = Math.max(region.left - bounds.left, Math.min(0, region.right - bounds.right));
+        const dy = Math.max(region.top - bounds.top, Math.min(0, region.bottom - bounds.bottom));
+        // A corner may use either neighboring edge, but never jump across the frame.
+        return Math.hypot(dx, dy) <= gutter ? [{dx, dy}] : [];
+      }).sort((a, b) => Math.hypot(a.dx, a.dy) - Math.hypot(b.dx, b.dy));
+      for (const {dx, dy} of options) {
+        const adjusted = new DOMMatrix().translate(dx, dy).multiply(matrix);
+        const candidate = {leaf, matrix: adjusted, inverse: adjusted.inverse(),
+          bounds: {left: bounds.left + dx, right: bounds.right + dx,
+            top: bounds.top + dy, bottom: bounds.bottom + dy},
+          samples: leaf.samples.map(point => point.matrixTransform(adjusted)), covered: new Set()};
+        const neighbors = placed.filter(other => intersects(other.bounds, candidate.bounds));
+        const overlap = candidate.samples.filter(point => neighbors.some(other => covers(other, point))).length;
+        if (overlap / candidate.samples.length > placementPolicy.maxCovered) continue;
+        const updates = neighbors.map(other => {
+          const covered = new Set(other.covered);
+          other.samples.forEach((point, index) => { if (covers(candidate, point)) covered.add(index); });
+          return {other, covered};
+        });
+        if (updates.some(({other, covered}) => covered.size / other.samples.length > placementPolicy.maxCovered)) continue;
+        updates.forEach(({other, covered}) => { other.covered = covered; });
+        placed.push(candidate);
+        return use(leaf.id, adjusted.toString());
+      }
+      return null;
+    };
+  }
+
+  function cluster(random, x, y, turn, place) {
+    const count = clusterSize.min + Math.floor(random() * (clusterSize.max - clusterSize.min + 1));
+    const direction = turn + random() * 360;
     let drawing = '';
     for (let i = 0; i < count; i++) {
       const leaf = leaves[Math.floor(random() * leaves.length)];
       const box = leaf.bounds;
       const scale = .60 + random() * .30;
-      const matrix = new DOMMatrix()
-        .translate((random() - .5) * 38, (random() - .5) * 25)
-        .rotate(direction + (random() - .5) * 100)
-        .scale(scale, random() < .5 ? scale : -scale)
-        .translate(-box.x - box.width / 2, -box.y - box.height / 2);
-      for (const dx of [0, box.width]) {
-        for (const dy of [0, box.height]) {
-          points.push(new DOMPoint(box.x + dx, box.y + dy).matrixTransform(matrix));
-        }
+      const flip = random() < .5 ? 1 : -1;
+      let accepted = null;
+      for (let attempt = 0; attempt < placementPolicy.attempts && !accepted; attempt++) {
+        // Expand the search neighborhood, keeping already placed leaves untouched.
+        const spread = 30 + attempt * 2;
+        const matrix = new DOMMatrix()
+          .translate(x + (random() - .5) * spread, y + (random() - .5) * spread)
+          .rotate(direction + (random() - .5) * 100)
+          .scale(scale, scale * flip)
+          .translate(-box.x - box.width / 2, -box.y - box.height / 2);
+        accepted = place(leaf, matrix);
       }
-      drawing += use(leaf.id, matrix.toString());
+      if (accepted) drawing += accepted;
+      else throw new Error('Daime leaf placement exhausted its search; the leaf was not clipped or resized.');
     }
-    const left = Math.min(...points.map(point => point.x));
-    const right = Math.max(...points.map(point => point.x));
-    const top = Math.min(...points.map(point => point.y));
-    const bottom = Math.max(...points.map(point => point.y));
-    // Fit the whole group uniformly; no leaf is clipped to the border gutter.
-    const fit = Math.min(1, availableWidth / (right - left), availableHeight / (bottom - top));
-    return `<g class="daime-leaf-cluster" transform="translate(${x} ${y}) scale(${fit}) translate(${- (left + right) / 2} ${- (top + bottom) / 2})">${drawing}</g>`;
+    return `<g class="daime-leaf-cluster">${drawing}</g>`;
   }
 
   function edge(length, phase, random) {
@@ -2706,9 +2781,6 @@ window.readerDialogs = (() => {
       drawing += use(`vine-${vines[(i + phase) % vines.length]}`,
         `translate(${i * step - overlap} 0) scale(${(step + overlap) / segmentLength} 1)`);
     }
-    for (let x = 60 + random() * 100; x < length - 50; x += 110 + random() * 230) {
-      drawing += cluster(random, x, gutter / 2, 90, gutter - 10);
-    }
     return drawing;
   }
 
@@ -2716,18 +2788,32 @@ window.readerDialogs = (() => {
     const horizontal = width - 2 * gutter;
     const vertical = height - 2 * gutter;
     const stream = index => seededRandom(seed ^ Math.imul(index + 1, 0x9E3779B1));
+    const place = leafPlacer(width, height);
     const corners = ['', `translate(${width} 0) scale(-1 1)`,
       `translate(${width} ${height}) scale(-1 -1)`, `translate(0 ${height}) scale(1 -1)`]
-      .map((turn, index) => `<g transform="${turn}">${use('bend')}
-        ${cluster(stream(index), 29, 29, gutter - 12, gutter - 12)}</g>`).join('');
+      .map(turn => `<g transform="${turn}">${use('bend')}</g>`).join('');
+    let foliage = [[gutter / 2, gutter / 2], [width - gutter / 2, gutter / 2],
+      [width - gutter / 2, height - gutter / 2], [gutter / 2, height - gutter / 2]]
+      .map(([x, y], index) => cluster(stream(index), x, y, index * 90, place)).join('');
+    const sides = [
+      {length: horizontal, matrix: new DOMMatrix().translate(gutter, 0), turn: 0},
+      {length: vertical, matrix: new DOMMatrix().translate(width, gutter).rotate(90), turn: 90},
+      {length: horizontal, matrix: new DOMMatrix().translate(width - gutter, height).rotate(180), turn: 180},
+      {length: vertical, matrix: new DOMMatrix().translate(0, height - gutter).rotate(-90), turn: -90},
+    ];
+    let vines = '';
+    sides.forEach(({length, matrix, turn}, index) => {
+      vines += `<g transform="${matrix}">${edge(length, index)}</g>`;
+      const random = stream(index + 4);
+      for (let x = 75 + random() * 100; x < length - 65; x += 140 + random() * 230) {
+        const center = new DOMPoint(x, gutter / 2).matrixTransform(matrix);
+        foliage += cluster(random, center.x, center.y, turn, place);
+      }
+    });
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
       <style>.leaf{fill:${colors.leaf}}.wood{fill:${colors.vine}}.cut{fill:${colors.paper}}
       .grain{fill:none;stroke:${colors.paper};stroke-width:.8;stroke-linecap:round}</style>
-      <defs>${definitions}</defs>${corners}
-      <g transform="translate(${gutter} 0)">${edge(horizontal, 0, stream(4))}</g>
-      <g transform="translate(${width} ${gutter}) rotate(90)">${edge(vertical, 1, stream(5))}</g>
-      <g transform="translate(${width - gutter} ${height}) rotate(180)">${edge(horizontal, 2, stream(6))}</g>
-      <g transform="translate(0 ${height - gutter}) rotate(-90)">${edge(vertical, 3, stream(7))}</g>
+      <defs>${definitions}</defs>${corners}${vines}${foliage}
     </svg>`;
   }
 
@@ -2746,8 +2832,8 @@ window.readerDialogs = (() => {
     const seed = hashText(block.getAttribute('data-pattern-seed') || block.textContent) ^ blocks.indexOf(block);
     const key = JSON.stringify([width, height, colors, seed]);
     if (cache.get(block) === key) return;
-    cache.set(block, key);
     block.style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(frame(width, height, colors, seed))}")`;
+    cache.set(block, key);
   }
 
   function refresh() { blocks.forEach(render); }
