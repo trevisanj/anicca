@@ -271,8 +271,13 @@ aside[thought] :is(p, li, blockquote) { font-family:inherit; }
   font-variant-caps:all-small-caps;
 }
 .aside-initial {
+  --aside-initial-rise:0;
   font-variant-caps:normal;
   text-transform:uppercase;
+}
+.aside-initial:not(.thought-initial) {
+  --aside-initial-rise:.07;
+  translate:0 calc(-100% * var(--aside-initial-rise));
 }
 .thought-opening-word {
   font-size:calc(1em * var(--thought-opening-scale) / var(--thought-text-scale));
@@ -1273,16 +1278,15 @@ pre {
   border:0; border-radius:0; background:transparent;
   color:var(--terminal-comment);
   font-family:"Courier New", Courier, "Lucida Console", Monaco, monospace;
+  font-size:.97rem;
 }
 :where(.terminal-comment, .inline-terminal-comment) a { color:inherit; }
 .terminal-comment {
   margin:1.5em 0; overflow:visible;
-  font-size:.97rem; line-height:1.5;
+  line-height:1.5;
   white-space:pre-wrap; overflow-wrap:anywhere;
 }
-.inline-terminal-comment {
-  font-size:.97em; line-height:inherit;
-}
+.inline-terminal-comment > [data-text-fragment] { white-space:nowrap; }
 .todo-span {
   padding:.06em .28em .1em;
   border:0;
@@ -1764,47 +1768,6 @@ button.heading-menu__label {
   :root[data-image-layout="two-thirds"] .media-item > video { width:100%; max-height:none; }
 }
 
-aside[daime] {
-  position:relative;
-  overflow:visible;
-  --daime-gutter:clamp(30px, 6vw, 48px);
-  margin:1.6em 0;
-  border:var(--daime-gutter) solid transparent;
-  padding:.2em .35em;
-  min-width:0;
-  min-height:calc(var(--daime-gutter) * 2 + 1em);
-  background:var(--bg);
-  color:var(--fg);
-  box-decoration-break:slice;
-  -webkit-box-decoration-break:slice;
-}
-aside[daime]::before {
-  content:"";
-  position:absolute;
-  pointer-events:none;
-  left:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-left, 0px)));
-  right:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-right, 0px)));
-  top:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-y, 0px)));
-  bottom:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-y, 0px)));
-  background-image:var(--daime-art);
-  background-size:100% 100%;
-  background-repeat:no-repeat;
-}
-aside[daime] > :first-child { margin-top:0; }
-aside[daime] > :last-child { margin-bottom:0; }
-@media print {
-  aside[daime] {
-    --daime-gutter:10mm;
-    /* The same SVG remains a sliced background for multipage printing. */
-    background-image:var(--daime-art);
-    background-origin:border-box;
-    background-size:calc(100% + var(--daime-bleed-left) + var(--daime-bleed-right))
-      calc(100% + 2 * var(--daime-bleed-y));
-    background-position:calc(-1 * var(--daime-bleed-left)) calc(-1 * var(--daime-bleed-y));
-    background-repeat:no-repeat;
-  }
-  aside[daime]::before { display:none; }
-}
 
 pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -2066,7 +2029,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <main>
   <nav aria-label="Table of contents" class="print-toc"><p class="print-toc__title">Contents</p><ul class="print-toc__tree"><li class="print-toc__item"><a class="print-toc__link" href="#gestao-de-residuos">Gestão de resíduos</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#o-que-fazer-com">O que fazer com …</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#comida-para-galinhaspatos">… comida para galinhas/patos 🐔🦆</a></li><li class="print-toc__item"><a class="print-toc__link" href="#ossos">… ossos 🦴🦴</a></li><li class="print-toc__item"><a class="print-toc__link" href="#residuos-compostaveis-que-os-animais-nao-comem">… resíduos compostáveis que os animais não comem</a></li><li class="print-toc__item"><a class="print-toc__link" href="#papel-higienico">… papel higiênico</a></li><li class="print-toc__item"><a class="print-toc__link" href="#plastico-papelao-isopor-lixo-para-ser-queimado">… plástico, papelão, isopor (lixo para ser queimado 🔥)</a></li><li class="print-toc__item"><a class="print-toc__link" href="#metal">… metal</a></li><li class="print-toc__item"><a class="print-toc__link" href="#vidro">… vidro</a></li><li class="print-toc__item"><a class="print-toc__link" href="#pilhas-baterias-lixo-eletronico-lixo-quimico">… pilhas, baterias, lixo eletrônico, lixo químico 🔋️📺🎨🧪</a></li><li class="print-toc__item"><a class="print-toc__link" href="#oleo-de-cozinha-usado">… óleo de cozinha usado</a></li><li class="print-toc__item"><a class="print-toc__link" href="#outros-residuos-que-nao-se-enquadram-em-nenhuma-das-categorias-acima">… outros resíduos que não se enquadram em nenhuma das categorias acima</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#recapitulando">Recapitulando …</a></li><li class="print-toc__item"><a class="print-toc__link" href="#algumas-ilustracoes">Algumas ilustrações</a></li><li class="print-toc__item"><a class="print-toc__link" href="#discussao">Discussão</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#mas-queimar-plastico-e-bom">Mas queimar plástico é bom?</a></li><li class="print-toc__item"><a class="print-toc__link" href="#mas-depositar-lixo-no-lixao-entao-e-bom">Mas depositar lixo no lixão então é bom?</a></li><li class="print-toc__item"><a class="print-toc__link" href="#como-queimar-residuos">Como queimar resíduos</a></li><li class="print-toc__item"><a class="print-toc__link" href="#conclusao">Conclusão</a></li></ul></li><li class="print-toc__item"><a class="print-toc__link" href="#referencias">Referências</a></li></ul></li></ul></nav>
   <article class="markdown-body">
-  <p class="convnote">Converted from gestao_de_residuos.md in 2026-11-27 15:05:46</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="20" style="font-size:2.400rem">não</span>
+  <p class="convnote">Converted from gestao_de_residuos.md in 2026-11-30 17:58:29</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="20" style="font-size:2.400rem">não</span>
 <span class="word-cloud__word" data-count="16" style="font-size:2.161rem">lixo</span>
 <span class="word-cloud__word" data-count="15" style="font-size:2.096rem">resíduos</span>
 <span class="word-cloud__word" data-count="11" style="font-size:1.814rem">queima</span>
@@ -2598,7 +2561,9 @@ window.readerDialogs = (() => {
           - ascent(initial.textContent.toLocaleUpperCase(), initialStyle);
         // Lowercase x becomes a small capital in the opening word's own font.
         const wordTop = line.getBoundingClientRect().top - ascent('x', wordStyle);
-        return {initial, initialTop, wordTop, offset: wordTop - initialTop};
+        const rise = initial.getBoundingClientRect().height
+          * Number(initialStyle.getPropertyValue('--aside-initial-rise'));
+        return {initial, initialTop, wordTop, offset: wordTop - rise - initialTop};
       });
     } finally {
       probes.forEach(({glyph, line}) => { glyph.remove(); line.remove(); });
