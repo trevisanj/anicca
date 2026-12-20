@@ -240,6 +240,15 @@ License: GPL-2+
   --thought-border:#f4d03f;
   --daime-leaf:#9cab83;
   --daime-vine:#b7a17a;
+  --compliment-green:#96b17f;
+  --compliment-petal:#ee6465;
+  --compliment-shade:#a43b4e;
+  --compliment-throat:#fb9c93;
+  --compliment-pollen:#f3d98b;
+  --prayer-bg:#161d23;
+  --prayer-ribbon:#7e8c93;
+  --prayer-ribbon-moss:#8c9b80;
+  --prayer-ribbon-clay:#b38c79;
   --llm-background:linear-gradient(120deg, transparent 0 18%, rgba(255,255,255,.10) 27%, transparent 39% 61%, rgba(255,255,255,.07) 72%, transparent 84%), linear-gradient(135deg, #343b44 0%, #272d34 24%, #46505b 49%, #2d343c 72%, #3a434d 100%);
   --terminal-comment:#39ff14;
   --article-tag-bg:rgba(244,208,63,.2);
@@ -292,6 +301,15 @@ License: GPL-2+
   --thought-border:#a77b00;
   --daime-leaf:#38583b;
   --daime-vine:#675438;
+  --compliment-green:#506843;
+  --compliment-petal:#e25355;
+  --compliment-shade:#92243d;
+  --compliment-throat:#f3a498;
+  --compliment-pollen:#f0d58a;
+  --prayer-bg:#f4f1ea;
+  --prayer-ribbon:#59676e;
+  --prayer-ribbon-moss:#56694d;
+  --prayer-ribbon-clay:#925e4d;
   --llm-background:#eef0f2;
   --terminal-comment:#176b3a;
   --article-tag-bg:rgba(167,123,0,.16);
@@ -532,15 +550,17 @@ aside[bigquestion] a { color:var(--bigquestion-link); }
   position:absolute;
   inset:0;
   z-index:0;
+  width:100%;
+  height:100%;
   overflow:hidden;
   pointer-events:none;
 }
 .bigquestion-mark {
-  position:absolute;
-  display:block;
   font-family:Georgia, "Times New Roman", serif;
   font-weight:700;
-  line-height:1;
+  text-anchor:middle;
+  dominant-baseline:central;
+  transform-box:fill-box;
   transform-origin:center;
   user-select:none;
 }
@@ -561,20 +581,21 @@ aside[bigquestion] a { color:var(--bigquestion-link); }
   aside[thought] { animation:none; border-color:var(--thought-border); }
 }
 
-:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) {
+:where(aside[angry], aside[annoyed], aside[compliment], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[prayer], aside[sad]) {
   --anguish-story-font:"Iowan Old Style", "Palatino Linotype", Palatino,
     "TeX Gyre Pagella", "Book Antiqua", Georgia, serif;
+  --narrative-initial-font:"Zierinitialen 1", Metamorphous, "MathJax_Fraktur", "Cinzel Decorative", Copperplate, "Noto Serif Display", "TeX Gyre Schola", Georgia, serif;
   display:flow-root;
   font-family:var(--anguish-story-font);
   font-size:1.06em;
   line-height:1.75;
 }
-:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) :is(p, li, blockquote) { font-family:var(--anguish-story-font); }
-:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) > :is(ul, ol) { clear:left; }
-:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) > p:first-of-type .aside-initial {
+:where(aside[angry], aside[annoyed], aside[compliment], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[prayer], aside[sad]) :is(p, li, blockquote) { font-family:var(--anguish-story-font); }
+:where(aside[angry], aside[annoyed], aside[compliment], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[prayer], aside[sad]) > :is(ul, ol) { clear:left; }
+:where(aside[angry], aside[annoyed], aside[compliment], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[prayer], aside[sad]) > p .aside-initial {
   float:left;
   margin:.08em .07em 0 0;
-  font-family:"Zierinitialen 1", Metamorphous, "MathJax_Fraktur", "Cinzel Decorative", Copperplate, "Noto Serif Display", "TeX Gyre Schola", Georgia, serif;
+  font-family:var(--narrative-initial-font);
   font-size:4.6em;
   font-style:normal;
   font-weight:400;
@@ -1542,9 +1563,10 @@ p > img { display:block; }
 }
 .media-standalone > img { width:auto; max-width:100%; }
 .media-open {
+  --media-open-border-width:1px;
   display:flex; align-items:center; justify-content:center;
   width:100%; height:260px; padding:0; margin:0;
-  color:inherit; background:transparent; border:1px solid var(--border);
+  color:inherit; background:transparent; border:var(--media-open-border-width) solid var(--border);
   border-radius:0; cursor:zoom-in; text-align:inherit;
 }
 .media-open:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
@@ -1741,7 +1763,11 @@ button.heading-menu__label {
 
 
 /* -------- Print/PDF tuning -------- */
-@page { size:210mm 297mm; margin:4.5mm; }
+@page {
+  size:210mm 297mm;
+  margin:4.5mm;
+  background:var(--bg);
+}
 @media print {
   :root, :root[data-theme] {
   color-scheme:light;
@@ -1757,6 +1783,15 @@ button.heading-menu__label {
   --thought-border:#a77b00;
   --daime-leaf:#38583b;
   --daime-vine:#675438;
+  --compliment-green:#506843;
+  --compliment-petal:#e25355;
+  --compliment-shade:#92243d;
+  --compliment-throat:#f3a498;
+  --compliment-pollen:#f0d58a;
+  --prayer-bg:#f4f1ea;
+  --prayer-ribbon:#59676e;
+  --prayer-ribbon-moss:#56694d;
+  --prayer-ribbon-clay:#925e4d;
   --llm-background:#eef0f2;
   --terminal-comment:#176b3a;
   --article-tag-bg:rgba(167,123,0,.16);
@@ -1795,7 +1830,10 @@ button.heading-menu__label {
   --anguish-initial-angry:#573a18;
   --anguish-link-angry:#174ea6;
 }
-  :root { --print-image-width:100%; }
+  :root {
+    --print-image-width:100%;
+    --print-content-height:288mm;
+  }
   html { font-size:100%; }
   body { font-size:18px; }
   .reader-dialog { display:none !important; }
@@ -1819,8 +1857,12 @@ button.heading-menu__label {
   .media-grid > .media-item {
     flex:none; width:var(--print-image-width); max-width:none;
   }
-  .media-item .media-open { height:auto; }
-  .media-item .media-open img { width:100%; max-height:none; }
+  article img { max-height:var(--print-content-height); object-fit:contain; }
+  .media-item .media-open { height:auto; break-inside:avoid; }
+  .media-item .media-open img {
+    width:100%;
+    max-height:calc(var(--print-content-height) - 2 * var(--media-open-border-width));
+  }
   article video, .media-video-open { display:none !important; }
   .media-video-fallback { display:block; overflow-wrap:anywhere; }
   .media-grid > .media-group-caption { flex:none; width:var(--print-image-width); }
@@ -1871,7 +1913,6 @@ button.heading-menu__label {
   aside[thought] {
     animation:none;
   }
-  .bigquestion-pattern { display:none !important; }
 }
 
 /* page utility for manual control */
@@ -1945,52 +1986,53 @@ button.heading-menu__label {
   :root[data-image-layout="two-thirds"] .media-item > video { width:100%; max-height:none; }
 }
 
-aside[daime] {
+:is(aside[daime]) { --anguish-story-font:"IM FELL English", Georgia, serif; }
+:is(aside[compliment], aside[daime]) {
   position:relative;
   overflow:visible;
-  --anguish-story-font:"IM FELL English", Georgia, serif;
-  --daime-gutter:clamp(30px, 6vw, 48px);
+  --botanical-gutter:clamp(30px, 6vw, 48px);
   margin:1.6em 0;
-  border:var(--daime-gutter) solid transparent;
+  border:var(--botanical-gutter) solid transparent;
   padding:.2em .35em;
   min-width:0;
-  min-height:calc(var(--daime-gutter) * 2 + 1em);
+  min-height:calc(var(--botanical-gutter) * 2 + 1em);
   background:var(--bg);
   color:var(--fg);
   box-decoration-break:slice;
   -webkit-box-decoration-break:slice;
 }
-aside[daime]:where(:has(> p:only-child):not(:has(> p :is(br, img, video, iframe)))) {
+:is(aside[compliment], aside[daime]):where(:has(> p:only-child):not(:has(> p :is(br, img, video, iframe)))) {
   inline-size:fit-content;
   max-inline-size:100%;
 }
-aside[daime]::before {
+:is(aside[compliment], aside[daime])::before {
   content:"";
   position:absolute;
   pointer-events:none;
-  left:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-left, 0px)));
-  right:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-right, 0px)));
-  top:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-y, 0px)));
-  bottom:calc(-1 * (var(--daime-gutter) + var(--daime-bleed-y, 0px)));
-  background-image:var(--daime-art);
+  left:calc(-1 * (var(--botanical-gutter) + var(--botanical-bleed-left, 0px)));
+  right:calc(-1 * (var(--botanical-gutter) + var(--botanical-bleed-right, 0px)));
+  top:calc(-1 * (var(--botanical-gutter) + var(--botanical-bleed-y, 0px)));
+  bottom:calc(-1 * (var(--botanical-gutter) + var(--botanical-bleed-y, 0px)));
+  background-image:var(--botanical-art);
   background-size:100% 100%;
   background-repeat:no-repeat;
 }
-aside[daime] > :first-child { margin-top:0; }
-aside[daime] > :last-child { margin-bottom:0; }
+:is(aside[compliment], aside[daime]) > :first-child { margin-top:0; }
+:is(aside[compliment], aside[daime]) > :last-child { margin-bottom:0; }
 @media print {
-  aside[daime] {
-    --daime-gutter:10mm;
+  :is(aside[compliment], aside[daime]) {
+    --botanical-gutter:10mm;
     /* The same SVG remains a sliced background for multipage printing. */
-    background-image:var(--daime-art);
+    background-image:var(--botanical-art);
     background-origin:border-box;
-    background-size:calc(100% + var(--daime-bleed-left) + var(--daime-bleed-right))
-      calc(100% + 2 * var(--daime-bleed-y));
-    background-position:calc(-1 * var(--daime-bleed-left)) calc(-1 * var(--daime-bleed-y));
+    background-size:calc(100% + var(--botanical-bleed-left) + var(--botanical-bleed-right))
+      calc(100% + 2 * var(--botanical-bleed-y));
+    background-position:calc(-1 * var(--botanical-bleed-left)) calc(-1 * var(--botanical-bleed-y));
     background-repeat:no-repeat;
   }
-  aside[daime]::before { display:none; }
+  :is(aside[compliment], aside[daime])::before { display:none; }
 }
+
 
 pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -2252,7 +2294,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <main>
   <nav aria-label="Table of contents" class="print-toc"><p class="print-toc__title">Contents</p><ul class="print-toc__tree"><li class="print-toc__item"><a class="print-toc__link" href="#blog-to-santo-daime">Blog to Santo Daime</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#20261112">20261112</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261114">20261114</a></li><li class="print-toc__item"><a class="print-toc__link" href="#26261115">26261115</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261116">20261116</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261117">20261117</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261118">20261118</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261119">20261119</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261121">20261121</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261122">20261122</a></li><li class="print-toc__item"><a class="print-toc__link" href="#20261123">20261123</a></li></ul></li><li class="print-toc__item"><span class="print-toc__label">Thoughts (1)</span><ul><li class="print-toc__item"><a class="print-toc__link" href="#thought-1">Quando encontrarmos nossos dragões interiores, o...</a></li></ul></li></ul></nav>
   <article class="markdown-body">
-  <p class="convnote">Converted from celoj.md in 2026-12-01 06:59:26</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="40" style="font-size:2.400rem">não</span>
+  <p class="convnote">Converted from celoj.md in 2026-12-20 07:12:12</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="40" style="font-size:2.400rem">não</span>
 <span class="word-cloud__word" data-count="10" style="font-size:1.402rem">daime</span>
 <span class="word-cloud__word" data-count="10" style="font-size:1.402rem">mesmo</span>
 <span class="word-cloud__word" data-count="9" style="font-size:1.351rem">força</span>
@@ -2864,11 +2906,7 @@ window.readerDialogs = (() => {
 <script>
 (() => {
   'use strict';
-  const {definitions, gutter, segmentLength} = {"definitions": "<ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"leaf-broad\">\n      <ns0:path class=\"leaf\" d=\"M0 0 C9 -5 12 -15 28 -16 C43 -18 50 -8 63 -5 C55 -2 48 10 34 13 C19 16 8 6 0 0Z\" />\n      <ns0:path class=\"cut\" d=\"M2 0 Q31 -4 59 -5 Q30 -1 2 0Z M13 -2 Q16 -8 25 -13 Q20 -7 15 -2Z M23 -3 Q28 -10 36 -14 Q32 -8 25 -3Z M34 -4 Q39 -10 46 -10 L36 -4Z M12 0 Q20 2 25 10 Q19 5 12 1Z M24 -1 Q31 1 37 10 Q31 6 24 0Z M36 -2 Q43 0 47 4 L37 -1Z\" />\n      <ns0:path class=\"grain\" d=\"M10 -4 Q10 -6 13 -8 M31 9 L33 11 M44 -7 L47 -6\" />\n    </ns0:g>\n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"leaf-long\">\n      <ns0:path class=\"leaf\" d=\"M0 0 C12 -4 16 -13 33 -12 C49 -12 54 -5 67 -3 C57 0 50 9 36 11 C20 12 10 4 0 0Z\" />\n      <ns0:path class=\"cut\" d=\"M2 0 Q32 -3 63 -3 Q31 0 2 0Z M14 -1 Q20 -7 28 -10 Q22 -5 16 -1Z M27 -2 Q34 -8 40 -10 Q36 -5 29 -2Z M40 -2 L50 -6 L42 -2Z M15 1 Q23 3 29 9 Q22 6 15 2Z M28 0 Q36 2 42 8 Q36 5 29 1Z M41 -1 L51 4 L42 0Z\" />\n    </ns0:g>\n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"leaf-turned\">\n      <ns0:path class=\"leaf\" d=\"M0 0 C12 -12 24 -19 39 -16 C46 -14 50 -10 57 -9 C48 -8 42 4 29 6 C16 8 9 3 0 0Z\" />\n      <ns0:path class=\"cut\" d=\"M3 -1 Q25 -9 54 -9 Q29 -6 3 -1Z M12 -5 Q19 -13 25 -15 L15 -6Z M24 -8 Q29 -13 36 -14 L27 -8Z M17 -4 Q25 -2 29 3 Q22 0 17 -3Z M31 -6 L40 -1 L33 -5Z\" />\n    </ns0:g>\n    \n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"vine-a\">\n      <ns0:path class=\"wood\" d=\"M0 34 C24 34 34 46 55 43 C75 40 83 26 104 28 C127 29 145 39 180 34 L180 42 C149 47 128 37 105 35 C84 33 76 47 57 50 C31 54 23 42 0 42Z\" />\n      <ns0:path class=\"cut\" d=\"M0 37 C26 37 34 50 57 46 C77 43 87 30 104 31 C87 33 80 46 58 48 C34 52 23 39 0 39Z M112 32 Q142 41 180 37 L180 39 Q145 45 112 32Z\" />\n      <ns0:path class=\"grain\" d=\"M6 41 Q21 41 29 46 M90 36 L101 33 M121 37 Q136 43 148 43\" />\n    </ns0:g>\n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"vine-b\">\n      <ns0:path class=\"wood\" d=\"M0 34 C23 32 39 23 62 29 C76 33 86 44 105 42 C124 40 146 30 180 34 L180 42 C147 38 130 46 108 49 C87 53 74 40 59 37 C38 32 23 42 0 42Z\" />\n      <ns0:path class=\"cut\" d=\"M0 37 Q39 25 62 32 C77 36 88 49 108 45 C88 51 75 39 61 34 Q40 29 0 39Z M117 43 Q150 34 180 37 L180 39 Q150 37 117 45Z\" />\n      <ns0:path class=\"grain\" d=\"M32 36 Q45 32 54 34 M81 43 L89 47 M138 41 L155 39\" />\n    </ns0:g>\n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"vine-c\">\n      <ns0:path class=\"wood\" d=\"M0 34 C26 37 37 30 57 28 C80 26 93 39 113 39 C135 39 151 31 180 34 L180 42 C150 38 139 48 114 47 C89 46 80 32 59 35 C39 38 27 45 0 42Z\" />\n      <ns0:path class=\"cut\" d=\"M0 37 Q34 40 57 31 C80 28 94 43 114 43 C94 46 79 31 59 33 Q33 43 0 39Z M124 43 Q152 34 180 37 L180 39 Q151 37 124 44Z\" />\n      <ns0:path class=\"grain\" d=\"M42 36 L54 32 M70 32 Q80 33 86 38 M145 42 L157 39\" />\n    </ns0:g>\n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"bend\">\n      <ns0:path class=\"wood\" d=\"M64 34 C48 34 40 27 28 29 C15 31 16 47 24 54 C28 58 33 58 34 64 L42 64 C41 54 34 53 30 48 C25 42 26 36 32 36 C40 36 49 43 64 42Z\" />\n      <ns0:path class=\"cut\" d=\"M62 38 C47 39 38 32 29 33 C21 35 21 44 27 50 C22 47 18 35 28 31 C39 29 48 37 62 38Z M29 52 Q38 56 38 63 L36 60Z\" />\n    </ns0:g>\n  ", "gutter": 64.0, "segmentLength": 180.0};
-  const {seededRandom, hashText} = window.readerRandom;
-  const blocks = [...document.querySelectorAll('aside[daime]')];
-  const cache = new WeakMap();
-  const use = (id, transform = '') => `<use href="#${id}" transform="${transform}"/>`;
+  const drawings = {daime: {...{"definitions": "<ns0:style xmlns:ns0=\"http://www.w3.org/2000/svg\">\n      .leaf{fill:var(--daime-leaf)}\n      .wood{fill:var(--daime-vine)}\n      .cut{fill:var(--bg)}\n      .grain{fill:none;stroke:var(--bg);stroke-width:.8;stroke-linecap:round}\n    </ns0:style>\n    \n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"leaf-broad\">\n      <ns0:path class=\"leaf\" d=\"M0 0 C9 -5 12 -15 28 -16 C43 -18 50 -8 63 -5 C55 -2 48 10 34 13 C19 16 8 6 0 0Z\" />\n      <ns0:path class=\"cut\" d=\"M2 0 Q31 -4 59 -5 Q30 -1 2 0Z M13 -2 Q16 -8 25 -13 Q20 -7 15 -2Z M23 -3 Q28 -10 36 -14 Q32 -8 25 -3Z M34 -4 Q39 -10 46 -10 L36 -4Z M12 0 Q20 2 25 10 Q19 5 12 1Z M24 -1 Q31 1 37 10 Q31 6 24 0Z M36 -2 Q43 0 47 4 L37 -1Z\" />\n      <ns0:path class=\"grain\" d=\"M10 -4 Q10 -6 13 -8 M31 9 L33 11 M44 -7 L47 -6\" />\n    </ns0:g>\n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"leaf-long\">\n      <ns0:path class=\"leaf\" d=\"M0 0 C12 -4 16 -13 33 -12 C49 -12 54 -5 67 -3 C57 0 50 9 36 11 C20 12 10 4 0 0Z\" />\n      <ns0:path class=\"cut\" d=\"M2 0 Q32 -3 63 -3 Q31 0 2 0Z M14 -1 Q20 -7 28 -10 Q22 -5 16 -1Z M27 -2 Q34 -8 40 -10 Q36 -5 29 -2Z M40 -2 L50 -6 L42 -2Z M15 1 Q23 3 29 9 Q22 6 15 2Z M28 0 Q36 2 42 8 Q36 5 29 1Z M41 -1 L51 4 L42 0Z\" />\n    </ns0:g>\n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"leaf-turned\">\n      <ns0:path class=\"leaf\" d=\"M0 0 C12 -12 24 -19 39 -16 C46 -14 50 -10 57 -9 C48 -8 42 4 29 6 C16 8 9 3 0 0Z\" />\n      <ns0:path class=\"cut\" d=\"M3 -1 Q25 -9 54 -9 Q29 -6 3 -1Z M12 -5 Q19 -13 25 -15 L15 -6Z M24 -8 Q29 -13 36 -14 L27 -8Z M17 -4 Q25 -2 29 3 Q22 0 17 -3Z M31 -6 L40 -1 L33 -5Z\" />\n    </ns0:g>\n    \n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"vine-a\">\n      <ns0:path class=\"wood\" d=\"M0 34 C24 34 34 46 55 43 C75 40 83 26 104 28 C127 29 145 39 180 34 L180 42 C149 47 128 37 105 35 C84 33 76 47 57 50 C31 54 23 42 0 42Z\" />\n      <ns0:path class=\"cut\" d=\"M0 37 C26 37 34 50 57 46 C77 43 87 30 104 31 C87 33 80 46 58 48 C34 52 23 39 0 39Z M112 32 Q142 41 180 37 L180 39 Q145 45 112 32Z\" />\n      <ns0:path class=\"grain\" d=\"M6 41 Q21 41 29 46 M90 36 L101 33 M121 37 Q136 43 148 43\" />\n    </ns0:g>\n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"vine-b\">\n      <ns0:path class=\"wood\" d=\"M0 34 C23 32 39 23 62 29 C76 33 86 44 105 42 C124 40 146 30 180 34 L180 42 C147 38 130 46 108 49 C87 53 74 40 59 37 C38 32 23 42 0 42Z\" />\n      <ns0:path class=\"cut\" d=\"M0 37 Q39 25 62 32 C77 36 88 49 108 45 C88 51 75 39 61 34 Q40 29 0 39Z M117 43 Q150 34 180 37 L180 39 Q150 37 117 45Z\" />\n      <ns0:path class=\"grain\" d=\"M32 36 Q45 32 54 34 M81 43 L89 47 M138 41 L155 39\" />\n    </ns0:g>\n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"vine-c\">\n      <ns0:path class=\"wood\" d=\"M0 34 C26 37 37 30 57 28 C80 26 93 39 113 39 C135 39 151 31 180 34 L180 42 C150 38 139 48 114 47 C89 46 80 32 59 35 C39 38 27 45 0 42Z\" />\n      <ns0:path class=\"cut\" d=\"M0 37 Q34 40 57 31 C80 28 94 43 114 43 C94 46 79 31 59 33 Q33 43 0 39Z M124 43 Q152 34 180 37 L180 39 Q151 37 124 44Z\" />\n      <ns0:path class=\"grain\" d=\"M42 36 L54 32 M70 32 Q80 33 86 38 M145 42 L157 39\" />\n    </ns0:g>\n    <ns0:g xmlns:ns0=\"http://www.w3.org/2000/svg\" id=\"bend\">\n      <ns0:path class=\"wood\" d=\"M64 34 C48 34 40 27 28 29 C15 31 16 47 24 54 C28 58 33 58 34 64 L42 64 C41 54 34 53 30 48 C25 42 26 36 32 36 C40 36 49 43 64 42Z\" />\n      <ns0:path class=\"cut\" d=\"M62 38 C47 39 38 32 29 33 C21 35 21 44 27 50 C22 47 18 35 28 31 C39 29 48 37 62 38Z M29 52 Q38 56 38 63 L36 60Z\" />\n    </ns0:g>\n  ", "gutter": 64.0, "segmentLength": 180.0, "vines": ["vine-a", "vine-c", "vine-b"], "colors": ["daime-leaf", "daime-vine", "bg"]}, makeDecorator: (({definitions, gutter, use}) => {
   const clusterSize = {min: 2, max: 5};
   const placementPolicy = {clearance: 3, maxCovered: .45, attempts: 64};
   const geometry = document.createElement('canvas').getContext('2d');
@@ -2989,101 +3027,117 @@ window.readerDialogs = (() => {
     return `<g class="daime-leaf-cluster">${drawing}</g>`;
   }
 
-  function edge(length, phase) {
-    const vines = ['a', 'c', 'b'];
-    const count = Math.max(1, Math.round(length / segmentLength));
-    const step = length / count;
-    let drawing = '';
-    for (let i = 0; i < count; i++) {
-      // Tiny overlaps remove antialiasing hairlines between adjoining silhouettes.
-      const overlap = i ? .3 : 0;
-      drawing += use(`vine-${vines[(i + phase) % vines.length]}`,
-        `translate(${i * step - overlap} 0) scale(${(step + overlap) / segmentLength} 1)`);
-    }
-    return drawing;
-  }
-
-  function frame(width, height, colors, seed, bleed) {
-    const horizontal = width - 2 * gutter;
-    const vertical = height - 2 * gutter;
-    const stream = index => seededRandom(seed ^ Math.imul(index + 1, 0x9E3779B1));
+  return ({width, height, bleed, stream, sides}) => {
     const place = leafPlacer(width, height, bleed);
-    const corners = ['', `translate(${width} 0) scale(-1 1)`,
-      `translate(${width} ${height}) scale(-1 -1)`, `translate(0 ${height}) scale(1 -1)`]
-      .map(turn => `<g transform="${turn}">${use('bend')}</g>`).join('');
     let foliage = [[gutter / 2, gutter / 2], [width - gutter / 2, gutter / 2],
       [width - gutter / 2, height - gutter / 2], [gutter / 2, height - gutter / 2]]
       .map(([x, y], index) => cluster(stream(index), x, y, index * 90, place)).join('');
-    const sides = [
-      {length: horizontal, matrix: new DOMMatrix().translate(gutter, 0), turn: 0},
-      {length: vertical, matrix: new DOMMatrix().translate(width, gutter).rotate(90), turn: 90},
-      {length: horizontal, matrix: new DOMMatrix().translate(width - gutter, height).rotate(180), turn: 180},
-      {length: vertical, matrix: new DOMMatrix().translate(0, height - gutter).rotate(-90), turn: -90},
-    ];
-    let vines = '';
     sides.forEach(({length, matrix, turn}, index) => {
-      vines += `<g transform="${matrix}">${edge(length, index)}</g>`;
       const random = stream(index + 4);
       for (let x = 75 + random() * 100; x < length - 65; x += 140 + random() * 230) {
         const center = new DOMPoint(x, gutter / 2).matrixTransform(matrix);
         foliage += cluster(random, center.x, center.y, turn, place);
       }
     });
+    return foliage;
+  };
+})}};
+  const {seededRandom, hashText} = window.readerRandom;
+  const print = window.matchMedia('print');
+  const cache = new WeakMap();
+  const use = (id, transform = '') => `<use href="#${id}" transform="${transform}"/>`;
+  const group = (transform, art) => `<g transform="${transform}">${art}</g>`;
+  const frames = Object.entries(drawings).flatMap(([name, drawing]) => {
+    const decorate = drawing.makeDecorator({...drawing, use, group});
+    return [...document.querySelectorAll(`aside[${name}]`)].map((block, index) =>
+      ({block, index, drawing, decorate}));
+  });
+
+  function edge({count, step}, {vines, segmentLength}, phase) {
+    let art = '';
+    for (let i = 0; i < count; i++) {
+      // Tiny overlaps remove antialiasing hairlines between adjoining silhouettes.
+      const overlap = i ? .3 : 0;
+      art += use(vines[(i + phase) % vines.length],
+        `translate(${i * step - overlap} 0) scale(${(step + overlap) / segmentLength} 1)`);
+    }
+    return art;
+  }
+
+  function frame({drawing, decorate}, width, height, colors, seed, bleed) {
+    const {definitions, gutter, segmentLength} = drawing;
+    const horizontal = width - 2 * gutter;
+    const vertical = height - 2 * gutter;
+    const stream = index => seededRandom(seed ^ Math.imul(index + 1, 0x9E3779B1));
+    const corners = ['', `translate(${width} 0) scale(-1 1)`,
+      `translate(${width} ${height}) scale(-1 -1)`, `translate(0 ${height}) scale(1 -1)`];
+    const sides = [
+      {length: horizontal, x: gutter, y: 0, turn: 0},
+      {length: vertical, x: width, y: gutter, turn: 90},
+      {length: horizontal, x: width - gutter, y: height, turn: 180},
+      {length: vertical, x: 0, y: height - gutter, turn: -90},
+    ].map(({length, x, y, turn}) => {
+      const matrix = new DOMMatrix().translate(x, y).rotate(turn);
+      const count = Math.max(1, Math.round(length / segmentLength));
+      return {length, matrix, turn, count, step: length / count};
+    });
+    const outline = corners.map(transform => group(transform, use('bend'))).join('')
+      + sides.map((side, index) => group(side.matrix, edge(side, drawing, index))).join('');
+    const foliage = decorate({width, height, bleed, stream, corners, sides});
     const canvasWidth = width + bleed.left + bleed.right;
     const canvasHeight = height + 2 * bleed.y;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasWidth}" height="${canvasHeight}" viewBox="${-bleed.left} ${-bleed.y} ${canvasWidth} ${canvasHeight}" preserveAspectRatio="none">
-      <style>.leaf{fill:${colors.leaf}}.wood{fill:${colors.vine}}.cut{fill:${colors.paper}}
-      .grain{fill:none;stroke:${colors.paper};stroke-width:.8;stroke-linecap:round}</style>
-      <defs>${definitions}</defs>${corners}${vines}${foliage}
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${canvasWidth}" height="${canvasHeight}" viewBox="${-bleed.left} ${-bleed.y} ${canvasWidth} ${canvasHeight}" preserveAspectRatio="none" style="${colors}">
+      <defs>${definitions}</defs>${outline}${foliage}
     </svg>`;
   }
 
-  function render(block) {
+  function render(entry) {
+    const {block, index, drawing} = entry;
     const style = getComputedStyle(block);
     const border = parseFloat(style.borderTopWidth);
     if (!border || !block.offsetWidth || !block.offsetHeight) return;
+    const {gutter} = drawing;
     const scale = border / gutter;
     const width = block.offsetWidth / scale;
     const height = block.offsetHeight / scale;
     const rect = block.getBoundingClientRect();
-    const printing = window.matchMedia('print').matches;
-    // Enlarge only the decorative layer; authored spacing stays unchanged.
     const bleed = {y: gutter,
-      left: printing ? gutter : Math.max(0, Math.min(gutter, rect.left / scale)),
-      right: printing ? gutter : Math.max(0, Math.min(gutter,
+      left: print.matches ? gutter : Math.max(0, Math.min(gutter, rect.left / scale)),
+      right: print.matches ? gutter : Math.max(0, Math.min(gutter,
         (document.documentElement.clientWidth - rect.right) / scale))};
-    const colors = {
-      leaf: style.getPropertyValue('--daime-leaf').trim(),
-      vine: style.getPropertyValue('--daime-vine').trim(),
-      paper: style.getPropertyValue('--bg').trim(),
-    };
-    const seed = hashText(block.getAttribute('data-pattern-seed') || block.textContent) ^ blocks.indexOf(block);
+    const colors = drawing.colors.map(name => {
+      const property = `--${name}`;
+      return `${property}:${style.getPropertyValue(property).trim()}`;
+    }).join(';');
+    const seed = hashText(block.getAttribute('data-pattern-seed') || block.textContent) ^ index;
     const key = JSON.stringify([width, height, colors, seed, bleed]);
     if (cache.get(block) === key) return;
-    block.style.setProperty('--daime-bleed-left', `${bleed.left * scale}px`);
-    block.style.setProperty('--daime-bleed-right', `${bleed.right * scale}px`);
-    block.style.setProperty('--daime-bleed-y', `${bleed.y * scale}px`);
-    block.style.setProperty('--daime-art', `url("data:image/svg+xml,${encodeURIComponent(frame(width, height, colors, seed, bleed))}")`);
+    for (const [side, extent] of Object.entries(bleed)) {
+      block.style.setProperty(`--botanical-bleed-${side}`, `${extent * scale}px`);
+    }
+    const svg = frame(entry, width, height, colors, seed, bleed);
+    block.style.setProperty('--botanical-art', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
     cache.set(block, key);
   }
 
-  function refresh() { blocks.forEach(render); }
+  function refresh() { frames.forEach(render); }
   let pending = 0;
   function schedule() {
     if (!pending) pending = requestAnimationFrame(() => { pending = 0; refresh(); });
   }
   const observer = new ResizeObserver(schedule);
-  blocks.forEach(block => observer.observe(block));
+  frames.forEach(({block}) => observer.observe(block));
   new MutationObserver(schedule).observe(document.documentElement, {
     attributes: true, attributeFilter: ['data-theme'],
   });
   window.addEventListener('beforeprint', refresh);
   window.addEventListener('afterprint', schedule);
   window.addEventListener('resize', schedule);
-  window.matchMedia('print').addEventListener('change', refresh);
+  print.addEventListener('change', refresh);
   document.fonts.ready.then(refresh);
   refresh();
 })();
 
 </script>
+
 </body></html>

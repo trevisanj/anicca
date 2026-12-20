@@ -66,6 +66,15 @@
   --thought-border:#f4d03f;
   --daime-leaf:#9cab83;
   --daime-vine:#b7a17a;
+  --compliment-green:#96b17f;
+  --compliment-petal:#ee6465;
+  --compliment-shade:#a43b4e;
+  --compliment-throat:#fb9c93;
+  --compliment-pollen:#f3d98b;
+  --prayer-bg:#161d23;
+  --prayer-ribbon:#7e8c93;
+  --prayer-ribbon-moss:#8c9b80;
+  --prayer-ribbon-clay:#b38c79;
   --llm-background:linear-gradient(120deg, transparent 0 18%, rgba(255,255,255,.10) 27%, transparent 39% 61%, rgba(255,255,255,.07) 72%, transparent 84%), linear-gradient(135deg, #343b44 0%, #272d34 24%, #46505b 49%, #2d343c 72%, #3a434d 100%);
   --terminal-comment:#39ff14;
   --article-tag-bg:rgba(244,208,63,.2);
@@ -118,6 +127,15 @@
   --thought-border:#a77b00;
   --daime-leaf:#38583b;
   --daime-vine:#675438;
+  --compliment-green:#506843;
+  --compliment-petal:#e25355;
+  --compliment-shade:#92243d;
+  --compliment-throat:#f3a498;
+  --compliment-pollen:#f0d58a;
+  --prayer-bg:#f4f1ea;
+  --prayer-ribbon:#59676e;
+  --prayer-ribbon-moss:#56694d;
+  --prayer-ribbon-clay:#925e4d;
   --llm-background:#eef0f2;
   --terminal-comment:#176b3a;
   --article-tag-bg:rgba(167,123,0,.16);
@@ -358,15 +376,17 @@ aside[bigquestion] a { color:var(--bigquestion-link); }
   position:absolute;
   inset:0;
   z-index:0;
+  width:100%;
+  height:100%;
   overflow:hidden;
   pointer-events:none;
 }
 .bigquestion-mark {
-  position:absolute;
-  display:block;
   font-family:Georgia, "Times New Roman", serif;
   font-weight:700;
-  line-height:1;
+  text-anchor:middle;
+  dominant-baseline:central;
+  transform-box:fill-box;
   transform-origin:center;
   user-select:none;
 }
@@ -387,20 +407,21 @@ aside[bigquestion] a { color:var(--bigquestion-link); }
   aside[thought] { animation:none; border-color:var(--thought-border); }
 }
 
-:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) {
+:where(aside[angry], aside[annoyed], aside[compliment], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[prayer], aside[sad]) {
   --anguish-story-font:"Iowan Old Style", "Palatino Linotype", Palatino,
     "TeX Gyre Pagella", "Book Antiqua", Georgia, serif;
+  --narrative-initial-font:"Zierinitialen 1", Metamorphous, "MathJax_Fraktur", "Cinzel Decorative", Copperplate, "Noto Serif Display", "TeX Gyre Schola", Georgia, serif;
   display:flow-root;
   font-family:var(--anguish-story-font);
   font-size:1.06em;
   line-height:1.75;
 }
-:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) :is(p, li, blockquote) { font-family:var(--anguish-story-font); }
-:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) > :is(ul, ol) { clear:left; }
-:where(aside[angry], aside[annoyed], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[sad]) > p:first-of-type .aside-initial {
+:where(aside[angry], aside[annoyed], aside[compliment], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[prayer], aside[sad]) :is(p, li, blockquote) { font-family:var(--anguish-story-font); }
+:where(aside[angry], aside[annoyed], aside[compliment], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[prayer], aside[sad]) > :is(ul, ol) { clear:left; }
+:where(aside[angry], aside[annoyed], aside[compliment], aside[daime], aside[disgusted], aside[happy], aside[neutral], aside[prayer], aside[sad]) > p .aside-initial {
   float:left;
   margin:.08em .07em 0 0;
-  font-family:"Zierinitialen 1", Metamorphous, "MathJax_Fraktur", "Cinzel Decorative", Copperplate, "Noto Serif Display", "TeX Gyre Schola", Georgia, serif;
+  font-family:var(--narrative-initial-font);
   font-size:4.6em;
   font-style:normal;
   font-weight:400;
@@ -1368,9 +1389,10 @@ p > img { display:block; }
 }
 .media-standalone > img { width:auto; max-width:100%; }
 .media-open {
+  --media-open-border-width:1px;
   display:flex; align-items:center; justify-content:center;
   width:100%; height:260px; padding:0; margin:0;
-  color:inherit; background:transparent; border:1px solid var(--border);
+  color:inherit; background:transparent; border:var(--media-open-border-width) solid var(--border);
   border-radius:0; cursor:zoom-in; text-align:inherit;
 }
 .media-open:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
@@ -1567,7 +1589,11 @@ button.heading-menu__label {
 
 
 /* -------- Print/PDF tuning -------- */
-@page { size:210mm 297mm; margin:4.5mm; }
+@page {
+  size:210mm 297mm;
+  margin:4.5mm;
+  background:var(--bg);
+}
 @media print {
   :root, :root[data-theme] {
   color-scheme:light;
@@ -1583,6 +1609,15 @@ button.heading-menu__label {
   --thought-border:#a77b00;
   --daime-leaf:#38583b;
   --daime-vine:#675438;
+  --compliment-green:#506843;
+  --compliment-petal:#e25355;
+  --compliment-shade:#92243d;
+  --compliment-throat:#f3a498;
+  --compliment-pollen:#f0d58a;
+  --prayer-bg:#f4f1ea;
+  --prayer-ribbon:#59676e;
+  --prayer-ribbon-moss:#56694d;
+  --prayer-ribbon-clay:#925e4d;
   --llm-background:#eef0f2;
   --terminal-comment:#176b3a;
   --article-tag-bg:rgba(167,123,0,.16);
@@ -1621,7 +1656,10 @@ button.heading-menu__label {
   --anguish-initial-angry:#573a18;
   --anguish-link-angry:#174ea6;
 }
-  :root { --print-image-width:100%; }
+  :root {
+    --print-image-width:100%;
+    --print-content-height:288mm;
+  }
   html { font-size:100%; }
   body { font-size:18px; }
   .reader-dialog { display:none !important; }
@@ -1645,8 +1683,12 @@ button.heading-menu__label {
   .media-grid > .media-item {
     flex:none; width:var(--print-image-width); max-width:none;
   }
-  .media-item .media-open { height:auto; }
-  .media-item .media-open img { width:100%; max-height:none; }
+  article img { max-height:var(--print-content-height); object-fit:contain; }
+  .media-item .media-open { height:auto; break-inside:avoid; }
+  .media-item .media-open img {
+    width:100%;
+    max-height:calc(var(--print-content-height) - 2 * var(--media-open-border-width));
+  }
   article video, .media-video-open { display:none !important; }
   .media-video-fallback { display:block; overflow-wrap:anywhere; }
   .media-grid > .media-group-caption { flex:none; width:var(--print-image-width); }
@@ -1697,7 +1739,6 @@ button.heading-menu__label {
   aside[thought] {
     animation:none;
   }
-  .bigquestion-pattern { display:none !important; }
 }
 
 /* page utility for manual control */
@@ -1770,6 +1811,8 @@ button.heading-menu__label {
   :root[data-image-layout="two-thirds"] .media-open img,
   :root[data-image-layout="two-thirds"] .media-item > video { width:100%; max-height:none; }
 }
+
+
 
 
 pre { line-height: 125%; }
@@ -2020,7 +2063,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <main>
   <nav aria-label="Table of contents" class="print-toc"><p class="print-toc__title">Contents</p><ul class="print-toc__tree"><li class="print-toc__item"><a class="print-toc__link" href="#gestao-de-residuos-vno_bs">Gestão de resíduos v.no_bs</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#organico">ORGÂNICO</a></li><li class="print-toc__item"><a class="print-toc__link" href="#nao-organico">NÃO-ORGÂNICO</a></li></ul></li></ul></nav>
   <article class="markdown-body">
-  <p class="convnote">Converted from gestao_de_residuos_no_bs.md in 2026-11-30 18:43:31</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="2" style="font-size:2.400rem">cidade</span>
+  <p class="convnote">Converted from gestao_de_residuos_no_bs.md in 2026-12-20 07:12:11</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="2" style="font-size:2.400rem">cidade</span>
 <span class="word-cloud__word" data-count="2" style="font-size:2.400rem">composteira</span>
 <span class="word-cloud__word" data-count="2" style="font-size:2.400rem">cozinha</span>
 <span class="word-cloud__word" data-count="2" style="font-size:2.400rem">galinhas</span>
@@ -2331,6 +2374,7 @@ window.readerDialogs = (() => {
   for (const type of ['keydown', 'keyup']) video.addEventListener(type, playbackKey, true);
 })();
 </script>
+
 
 
 
