@@ -52,6 +52,7 @@
 
 
 
+
 :root {
   color-scheme:dark;
   --bg:#0b0f14;
@@ -174,23 +175,26 @@
   --anguish-initial-angry:#573a18;
   --anguish-link-angry:#174ea6;
 }
-:root { --heading-menu-width:300px; --reader-toolbar-height:64px; }
 * { box-sizing:border-box; }
 html,body { margin:0; padding:0; background:var(--bg); color:var(--fg); }
 body {
   font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
 }
-body.has-heading-menu {
-  display:grid; grid-template-columns:var(--heading-menu-width) minmax(0, 1fr);
-}
-body.has-heading-menu.heading-menu-collapsed { grid-template-columns:0 minmax(0, 1fr); }
 main { max-width:1720px; margin:40px auto; padding:0 64px 0 16px; overflow-wrap:anywhere; }
-body.has-heading-menu > main { grid-column:2; grid-row:1; width:100%; }
-body.has-heading-menu.heading-menu-collapsed > main { margin-top:var(--reader-toolbar-height); }
 h1,h2,h3,h4,h5,h6 {
   color:var(--fg); margin:1.6em 0 .6em; letter-spacing:.3px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 }
+a { color:var(--link); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+:root { --heading-menu-width:300px; --reader-toolbar-height:64px; }
+body.has-heading-menu {
+  display:grid; grid-template-columns:var(--heading-menu-width) minmax(0, 1fr);
+}
+body.has-heading-menu.heading-menu-collapsed { grid-template-columns:0 minmax(0, 1fr); }
+body.has-heading-menu > main { grid-column:2; grid-row:1; width:100%; }
+body.has-heading-menu.heading-menu-collapsed > main { margin-top:var(--reader-toolbar-height); }
 h1,h2,h3 { scroll-margin-top:16px; }
 .article-header {
   display:flex; align-items:center; gap:1.25rem; margin:1.6em 0 .6em;
@@ -201,8 +205,6 @@ h1,h2,h3 { scroll-margin-top:16px; }
   display:block; flex:0 1 auto; width:auto; height:auto; border:0;
   max-width:min(240px, 35%); max-height:120px; object-fit:contain;
 }
-a { color:var(--link); text-decoration:none; }
-a:hover { text-decoration:underline; }
 p,li { color:var(--fg); }
 .word-cloud {
   margin:1.25rem 0; padding:1rem 0;
@@ -2063,7 +2065,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <main>
   <nav aria-label="Table of contents" class="print-toc"><p class="print-toc__title">Contents</p><ul class="print-toc__tree"><li class="print-toc__item"><a class="print-toc__link" href="#gestao-de-residuos-vno_bs">Gestão de resíduos v.no_bs</a><ul><li class="print-toc__item"><a class="print-toc__link" href="#organico">ORGÂNICO</a></li><li class="print-toc__item"><a class="print-toc__link" href="#nao-organico">NÃO-ORGÂNICO</a></li></ul></li></ul></nav>
   <article class="markdown-body">
-  <p class="convnote">Converted from gestao_de_residuos_no_bs.md in 2026-12-20 07:12:11</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="2" style="font-size:2.400rem">cidade</span>
+  <p class="convnote">Converted from gestao_de_residuos_no_bs.md in 2026-12-29 09:23:43</p><section class="word-cloud" data-word-cloud="frequency" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="word-cloud-details" aria-label="Word cloud"><div class="word-cloud__words"><span class="word-cloud__word" data-count="2" style="font-size:2.400rem">cidade</span>
 <span class="word-cloud__word" data-count="2" style="font-size:2.400rem">composteira</span>
 <span class="word-cloud__word" data-count="2" style="font-size:2.400rem">cozinha</span>
 <span class="word-cloud__word" data-count="2" style="font-size:2.400rem">galinhas</span>

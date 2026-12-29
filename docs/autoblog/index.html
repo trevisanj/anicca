@@ -2,171 +2,427 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Index — Public site</title>
+<title>Index</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(function () {
+  const root = document.documentElement;
+  const preferences = [{"name": "theme", "storageKey": "autoblog.reader.theme.v1", "states": [{"value": "dark", "label": "Switch to dark mode", "icon": "☾"}, {"value": "light", "label": "Switch to light mode", "icon": "☀"}]}];
+  const bindings = [];
+  preferences.forEach(function (preference) {
+    const attribute = 'data-' + preference.name;
+    let current = preference.states[0];
+    try {
+      const saved = localStorage.getItem(preference.storageKey);
+      current = preference.states.find(state => state.value === saved) || current;
+    } catch (error) {
+      // Defaults and controls remain usable when storage is unavailable.
+    }
+    root.setAttribute(attribute, current.value);
+
+    bindings.push(function () {
+      const buttons = Array.from(document.querySelectorAll('[data-reader-group="' + preference.name + '"]'));
+      if (!buttons.length) return;
+      function updateControls() {
+        buttons.forEach(function (button) {
+          const selected = button.dataset.readerValue === current.value;
+          button.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        });
+      }
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          current = preference.states.find(state => state.value === button.dataset.readerValue);
+          root.setAttribute(attribute, current.value);
+          updateControls();
+          try {
+            localStorage.setItem(preference.storageKey, current.value);
+          } catch (error) {
+            // Switching still works without persistent storage.
+          }
+        });
+      });
+      updateControls();
+    });
+  });
+  window.readerPreferences = {
+    bindControls() { bindings.splice(0).forEach(bind => bind()); },
+  };
+})();
+</script>
 <style>
-:root{
-  --bg:#001b00;          /* deep phosphor black-green */
-  --panel:#001400;       /* slightly lighter panel */
-  --text:#b6fcb6;        /* primary green */
-  --sub:#7adf7a;         /* secondary */
-  --muted:#5aa75a;       /* muted */
-  --border:#0d3b0d;      /* gridlines */
-  --accent:#33ff66;      /* links, highlights */
-  --hover:#0a2e0a;       /* row hover */
+
+:root {
+  color-scheme:dark;
+  --bg:#0b0f14;
+  --fg:#c9d1d9;
+  --censor-image-bg:#ffffff;
+  --muted:#8892a0;
+  --link:#58a6ff;
+  --accent:#7ee787;
+  --code-bg:#0f1520;
+  --code-block-bg:#151e2b;
+  --border:#223044;
+  --thought-border:#f4d03f;
+  --daime-leaf:#9cab83;
+  --daime-vine:#b7a17a;
+  --compliment-green:#96b17f;
+  --compliment-petal:#ee6465;
+  --compliment-shade:#a43b4e;
+  --compliment-throat:#fb9c93;
+  --compliment-pollen:#f3d98b;
+  --prayer-bg:#161d23;
+  --prayer-ribbon:#7e8c93;
+  --prayer-ribbon-moss:#8c9b80;
+  --prayer-ribbon-clay:#b38c79;
+  --llm-background:linear-gradient(120deg, transparent 0 18%, rgba(255,255,255,.10) 27%, transparent 39% 61%, rgba(255,255,255,.07) 72%, transparent 84%), linear-gradient(135deg, #343b44 0%, #272d34 24%, #46505b 49%, #2d343c 72%, #3a434d 100%);
+  --terminal-comment:#39ff14;
+  --article-tag-bg:rgba(244,208,63,.2);
+  --article-tag-fg:#ffe169;
+  --highlight-bg:#f4d03f;
+  --highlight-fg:#171409;
+  --bigquestion-bg:#123d24;
+  --bigquestion-fg:#f0f6ee;
+  --bigquestion-link:#dfcaff;
+  --anguish-shade:rgba(11,15,20,.38);
+  --anguish-mixed-fg:#f3ece7;
+  --anguish-mixed-initial:#f2ccdd;
+  --anguish-mixed-link:#ffd8e7;
+  --anguish-background-neutral:#30363d;
+  --anguish-foreground-neutral:#ece7de;
+  --anguish-initial-neutral:#d7c5a5;
+  --anguish-link-neutral:#b9d7ff;
+  --anguish-background-happy:#d9b94e;
+  --anguish-foreground-happy:#211c0d;
+  --anguish-initial-happy:#714500;
+  --anguish-link-happy:#493100;
+  --anguish-background-sad:#263a52;
+  --anguish-foreground-sad:#ece7de;
+  --anguish-initial-sad:#b4d2f0;
+  --anguish-link-sad:#c7e1ff;
+  --anguish-background-annoyed:#a84f16;
+  --anguish-foreground-annoyed:#fff3e6;
+  --anguish-initial-annoyed:#ffd0a3;
+  --anguish-link-annoyed:#ffe0bd;
+  --anguish-background-disgusted:#a6b523;
+  --anguish-foreground-disgusted:#401c30;
+  --anguish-initial-disgusted:#3d1028;
+  --anguish-link-disgusted:#512035;
+  --anguish-background-angry:#651f33;
+  --anguish-foreground-angry:#ece7de;
+  --anguish-initial-angry:#ffbdc3;
+  --anguish-link-angry:#ffd0d4;
+}
+:root[data-theme="light"] {
+  color-scheme:light;
+  --bg:#ffffff;
+  --fg:#1b1f23;
+  --censor-image-bg:#000000;
+  --muted:#586069;
+  --link:#174ea6;
+  --accent:#176b3a;
+  --code-bg:#f5f7f9;
+  --code-block-bg:#eef1f4;
+  --border:#c8d0d8;
+  --thought-border:#a77b00;
+  --daime-leaf:#38583b;
+  --daime-vine:#675438;
+  --compliment-green:#506843;
+  --compliment-petal:#e25355;
+  --compliment-shade:#92243d;
+  --compliment-throat:#f3a498;
+  --compliment-pollen:#f0d58a;
+  --prayer-bg:#f4f1ea;
+  --prayer-ribbon:#59676e;
+  --prayer-ribbon-moss:#56694d;
+  --prayer-ribbon-clay:#925e4d;
+  --llm-background:#eef0f2;
+  --terminal-comment:#176b3a;
+  --article-tag-bg:rgba(167,123,0,.16);
+  --article-tag-fg:#664b00;
+  --highlight-bg:#f4d03f;
+  --highlight-fg:#171409;
+  --bigquestion-bg:#dceede;
+  --bigquestion-fg:#203126;
+  --bigquestion-link:#4b2765;
+  --anguish-shade:rgba(255,255,255,.22);
+  --anguish-mixed-fg:#202428;
+  --anguish-mixed-initial:#573a18;
+  --anguish-mixed-link:#174ea6;
+  --anguish-background-neutral:#eef0f2;
+  --anguish-foreground-neutral:#202428;
+  --anguish-initial-neutral:#573a18;
+  --anguish-link-neutral:#174ea6;
+  --anguish-background-happy:#fff2b8;
+  --anguish-foreground-happy:#202428;
+  --anguish-initial-happy:#573a18;
+  --anguish-link-happy:#174ea6;
+  --anguish-background-sad:#dceaf7;
+  --anguish-foreground-sad:#202428;
+  --anguish-initial-sad:#573a18;
+  --anguish-link-sad:#174ea6;
+  --anguish-background-annoyed:#f8dfc8;
+  --anguish-foreground-annoyed:#202428;
+  --anguish-initial-annoyed:#573a18;
+  --anguish-link-annoyed:#174ea6;
+  --anguish-background-disgusted:#edf2bd;
+  --anguish-foreground-disgusted:#202428;
+  --anguish-initial-disgusted:#573a18;
+  --anguish-link-disgusted:#174ea6;
+  --anguish-background-angry:#f7dce2;
+  --anguish-foreground-angry:#202428;
+  --anguish-initial-angry:#573a18;
+  --anguish-link-angry:#174ea6;
+}
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; background:var(--bg); color:var(--fg); }
+body {
+  font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+}
+main { max-width:1720px; margin:40px auto; padding:0 64px 0 16px; overflow-wrap:anywhere; }
+h1,h2,h3,h4,h5,h6 {
+  color:var(--fg); margin:1.6em 0 .6em; letter-spacing:.3px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+a { color:var(--link); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+:root { --reader-touch-target:44px; }
+.reader-controls {
+  position:fixed; top:12px; right:12px; z-index:60;
+  display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; max-width:calc(100vw - 24px);
+  pointer-events:none;
+}
+.reader-controls button {
+  display:grid; place-items:center; min-width:42px; height:42px; padding:0 10px;
+  color:var(--fg); background:var(--code-bg); border:1px solid var(--border);
+  border-radius:0; cursor:pointer; font:1.25rem/1 var(--reader-controls-font, system-ui,sans-serif);
+  pointer-events:auto; touch-action:manipulation;
+}
+.reader-controls .image-layout-option { font-size:.85rem; }
+.reader-controls button[aria-pressed="true"] {
+  color:var(--bg); background:var(--accent); border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent), 0 0 10px color-mix(in srgb, var(--accent) 42%, transparent);
+  font-weight:700;
+}
+.reader-controls button:hover { color:var(--accent); border-color:var(--accent); }
+.reader-controls button[aria-pressed="true"]:hover { color:var(--bg); }
+.reader-controls button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+@media (max-width: 840px) {
+  .reader-controls { right:8px; gap:4px; }
+  .reader-controls [data-reader-group="image-layout"] { display:none; }
+}
+@media (pointer:coarse), (max-width: 840px) {
+  .reader-controls button { min-width:var(--reader-touch-target); min-height:var(--reader-touch-target); }
 }
 
-html,body{background:var(--bg); color:var(--text);}
-body{
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace;
-  margin:24px; line-height:1.4;
-  text-shadow:0 0 3px rgba(51,255,102,0.25); /* subtle CRT glow */
+:root { --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; --indent:22px; --row-pad:11px; }
+main { padding-inline:clamp(16px, 4vw, 64px); }
+header, .index-controls, .depth, .search { display:flex; align-items:center; gap:12px; }
+header, .index-controls { justify-content:space-between; }
+h1 { margin:0; line-height:1.2; }
+#count, footer, .row-path, .folder-count, .search-hint, .depth-label { color:var(--muted); }
+#count { display:block; font-size:.9rem; }
+.reader-controls { position:static; pointer-events:auto; }
+.reader-controls button[aria-pressed="true"] { box-shadow:none; }
+.index-controls { margin:14px 0 22px; flex-wrap:wrap; }
+.index-controls .reader-controls { gap:4px; }
+.index-controls button { font:1rem/1 var(--mono); height:36px; min-width:36px; }
+.depth-label, th { font:600 .9rem/1.4 var(--mono); }
+[hidden] { display:none !important; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.search { margin-top:22px; border:1px solid var(--border); background:var(--code-bg); padding:0 14px; }
+.search:focus-within { border-color:var(--link); }
+#q {
+  flex:1; min-width:0; padding:12px 0; font:inherit; line-height:1.35;
+  appearance:none; border:0; border-radius:0; background:transparent; color:inherit; outline:none;
 }
+#q::placeholder { color:var(--muted); opacity:1; }
+.search-hint { font-size:.85rem; }
+kbd { font-family:var(--mono); color:var(--fg); }
 
-h1{margin:0 0 8px 0; color:var(--text);}
-small{color:var(--muted);}
+table { width:100%; table-layout:fixed; border-spacing:0; line-height:1.4; }
+.path-col { width:29%; }
+.modified-col { width:11em; }
+.words-col { width:6em; }
+th, td { padding:var(--row-pad) 10px; text-align:left; border-bottom:1px solid var(--border); }
+th { color:var(--muted); background:var(--bg); }
+thead { position:sticky; top:0; z-index:1; }
+th button { border:0; padding:0; background:none; color:inherit; font:inherit; cursor:pointer; }
+th button:disabled { cursor:default; }
+th button:enabled:hover, th[aria-sort] { color:var(--accent); }
+th[aria-sort="ascending"] button::after { content:" ▲"; }
+th[aria-sort="descending"] button::after { content:" ▼"; }
+td { vertical-align:top; }
+td:not(.row-title) { font:.875rem/1.65 var(--mono); color:var(--muted); }
+.num { text-align:right; font-variant-numeric:tabular-nums; }
+.folder-row { background:var(--code-bg); }
+.folder-row td { padding:0; }
+.tree-entry { display:flex; align-items:stretch; text-align:left; min-width:0; }
+.tree-guides { flex:none; display:flex; max-width:25%; }
+.tree-guides i { display:flex; width:var(--indent); justify-content:center; }
+.tree-guides i::after { content:""; border-left:1px solid var(--border); }
+.tree-toggle {
+  width:100%; border:0; border-radius:0; padding:var(--row-pad) 10px;
+  background:none; color:var(--fg); font:700 1rem/1.5 var(--mono); cursor:pointer;
+}
+.tree-toggle:focus-visible { outline-offset:-2px; }
+.tree-toggle:hover, .tree-chevron { color:var(--accent); }
+.tree-chevron { flex:none; width:var(--indent); text-align:center; }
+.folder-name, .tree-entry a { min-width:0; overflow-wrap:anywhere; }
+.folder-count { margin-left:10px; font-weight:400; font-size:.9em; }
+.tree-entry a { margin-left:var(--indent); }
+tbody tr:hover { background:var(--code-block-bg); }
+#empty { text-align:center; color:var(--muted); padding:2em 0; }
+footer { margin-top:24px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font:.8rem/1.5 var(--mono); }
 
-.index-controls{
-  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-  gap:8px; margin-top:16px;
+@media (pointer:coarse), (max-width:700px) {
+  .index-controls button { min-height:var(--reader-touch-target); min-width:var(--reader-touch-target); }
 }
-.view-switch,.tree-actions,.tree-levels{display:flex; gap:6px;}
-.tree-actions{flex-wrap:wrap;}
-.view-button,.tree-action,.tree-level-button{
-  min-height:34px; padding:5px 10px; color:var(--sub); background:var(--panel);
-  border:1px solid var(--border); border-radius:3px; cursor:pointer; font:inherit;
-}
-.tree-level-button{min-width:34px; padding:5px 8px;}
-.view-button:hover,.tree-action:hover,.tree-level-button:hover{color:var(--accent); border-color:var(--muted);}
-.view-button[aria-pressed="true"],.tree-level-button[aria-pressed="true"]{
-  color:var(--bg); background:var(--accent); border-color:var(--accent); text-shadow:none;
-}
-[hidden]{display:none !important;}
-
-#q{
-  width:100%; padding:10px 12px; font-size:15px; margin:10px 0 16px; box-sizing:border-box;
-  color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:4px;
-  outline:none;
-  box-shadow:0 0 0 1px rgba(51,255,102,0.05) inset;
-}
-#q::placeholder{color:var(--muted);}
-
-table{width:100%; border-collapse:collapse; background:transparent; font-size:14px;}
-th,td{padding:10px; border-bottom:1px solid var(--border); vertical-align:top;}
-th{
-  text-align:left; user-select:none; white-space:nowrap;
-  color:var(--sub); background:var(--bg); letter-spacing:0.02em;
-}
-table[data-view="flat"] th[data-k]{cursor:pointer;}
-th[data-k]::after{
-  content:attr(data-sort-marker);
-  display:inline-block;
-  min-width:1.2em;
-  margin-left:6px;
-  color:var(--accent);
-}
-.sticky{position:sticky; top:0; background:var(--bg); box-shadow:0 2px 0 0 var(--border);}
-
-.row-title a{ min-width:0; overflow-wrap:anywhere; text-decoration:none; color:var(--accent); }
-.row-title a:hover{ text-decoration:underline; }
-.row-path{overflow-wrap:anywhere;}
-.tree-entry{
-  display:flex; min-width:0; align-items:flex-start; gap:7px;
-  margin-left:calc(var(--tree-depth, 0) * 20px);
-}
-.tree-toggle{
-  width:calc(100% - var(--tree-depth, 0) * 20px); padding:0; border:0;
-  color:var(--text); background:transparent; cursor:pointer; font:inherit; text-align:left;
-}
-.tree-toggle:hover{color:var(--accent);}
-.tree-chevron{flex:0 0 1em; color:var(--sub);}
-.tree-leaf{flex:0 0 1em; color:var(--muted); text-align:center;}
-.folder-name{font-weight:700; overflow-wrap:anywhere;}
-.folder-count{color:var(--muted); white-space:nowrap;}
-.folder-row{background:rgba(10,46,10,0.24);}
-.folder-row td{border-bottom-color:var(--muted);}
-.folder-row .folder-path{font-size:.86em;}
-
-.meta{color:var(--sub); overflow-wrap:anywhere;}
-.dim{color:var(--muted);}
-.num{text-align:right;}
-#count{margin-left:8px; color:var(--sub);}
-tfoot td{padding-top:12px; color:var(--muted);}
-
-tr:hover{background:var(--hover);}
-
-@media (max-width:700px){
-  body{margin:12px;}
-  table,thead,tbody,tfoot{display:block;}
-  thead tr{display:flex; flex-wrap:wrap;}
-  th{padding:8px; font-size:12px;}
-  table[data-view="tree"] thead{display:none;}
-  tbody tr{
-    display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+@media (max-width:700px) {
+  :root { --indent:16px; }
+  main { margin:20px auto; }
+  .depth { gap:6px; }
+  .depth-label { font-size:.85rem; white-space:nowrap; }
+  .depth button { padding-inline:6px; }
+  .search { padding-inline:10px; gap:6px; }
+  .search-hint { font-size:.75rem; }
+  .index-controls { margin-bottom:14px; }
+  table,thead,tbody { display:block; }
+  colgroup, table[data-view="tree"] thead { display:none; }
+  thead tr { display:flex; flex-wrap:wrap; background:var(--bg); border-bottom:1px solid var(--border); }
+  th { padding:0; border:0; font-size:.8rem; }
+  th button { padding:10px 6px; }
+  tbody tr {
+    display:grid; grid-template-columns:minmax(0,1fr) auto;
     padding:10px 0; border-bottom:1px solid var(--border);
   }
-  tbody td{min-width:0; padding:3px 8px; border:0; overflow-wrap:anywhere;}
-  .row-title,.row-path{grid-column:1 / -1;}
-  .row-path{font-size:12px;}
-  td[data-label]{font-size:12px;}
-  td[data-label]::before{content:attr(data-label) " "; color:var(--muted);}
-  .tree-entry{margin-left:min(calc(var(--tree-depth,0) * 12px),25%);}
-  .tree-toggle{width:auto;}
-  .folder-count{flex-shrink:0;}
-  .folder-row td:empty{display:none;}
-  tfoot tr,tfoot td{display:block; padding-left:0; padding-right:0;}
+  tbody td { min-width:0; padding:2px 0; border:0; }
+  .row-title, .row-path, .folder-row td { grid-column:1 / -1; }
+  .folder-row { padding:0; }
+  .tree-toggle { padding-inline:0; }
+  td:not(.row-title) { font-size:.78rem; }
+  td[data-label]::before { content:attr(data-label) " "; }
 }
-
-/* Optional: faint horizontal “scanlines”. Comment out if you don’t like it. */
-body::before{
-  content:""; pointer-events:none; position:fixed; inset:0;
-  background:linear-gradient(rgba(255,255,255,0.02), rgba(0,0,0,0.02));
-  background-size:100% 2px; mix-blend-mode:overlay; opacity:0.35;
+@media print {
+  :root, :root[data-theme] {
+  color-scheme:light;
+  --bg:#ffffff;
+  --fg:#1b1f23;
+  --censor-image-bg:#000000;
+  --muted:#586069;
+  --link:#174ea6;
+  --accent:#176b3a;
+  --code-bg:#f5f7f9;
+  --code-block-bg:#eef1f4;
+  --border:#c8d0d8;
+  --thought-border:#a77b00;
+  --daime-leaf:#38583b;
+  --daime-vine:#675438;
+  --compliment-green:#506843;
+  --compliment-petal:#e25355;
+  --compliment-shade:#92243d;
+  --compliment-throat:#f3a498;
+  --compliment-pollen:#f0d58a;
+  --prayer-bg:#f4f1ea;
+  --prayer-ribbon:#59676e;
+  --prayer-ribbon-moss:#56694d;
+  --prayer-ribbon-clay:#925e4d;
+  --llm-background:#eef0f2;
+  --terminal-comment:#176b3a;
+  --article-tag-bg:rgba(167,123,0,.16);
+  --article-tag-fg:#664b00;
+  --highlight-bg:#f4d03f;
+  --highlight-fg:#171409;
+  --bigquestion-bg:#dceede;
+  --bigquestion-fg:#203126;
+  --bigquestion-link:#4b2765;
+  --anguish-shade:rgba(255,255,255,.22);
+  --anguish-mixed-fg:#202428;
+  --anguish-mixed-initial:#573a18;
+  --anguish-mixed-link:#174ea6;
+  --anguish-background-neutral:#eef0f2;
+  --anguish-foreground-neutral:#202428;
+  --anguish-initial-neutral:#573a18;
+  --anguish-link-neutral:#174ea6;
+  --anguish-background-happy:#fff2b8;
+  --anguish-foreground-happy:#202428;
+  --anguish-initial-happy:#573a18;
+  --anguish-link-happy:#174ea6;
+  --anguish-background-sad:#dceaf7;
+  --anguish-foreground-sad:#202428;
+  --anguish-initial-sad:#573a18;
+  --anguish-link-sad:#174ea6;
+  --anguish-background-annoyed:#f8dfc8;
+  --anguish-foreground-annoyed:#202428;
+  --anguish-initial-annoyed:#573a18;
+  --anguish-link-annoyed:#174ea6;
+  --anguish-background-disgusted:#edf2bd;
+  --anguish-foreground-disgusted:#202428;
+  --anguish-initial-disgusted:#573a18;
+  --anguish-link-disgusted:#174ea6;
+  --anguish-background-angry:#f7dce2;
+  --anguish-foreground-angry:#202428;
+  --anguish-initial-angry:#573a18;
+  --anguish-link-angry:#174ea6;
 }
-
-/* Optional: caret-style focus ring for keyboard nav */
-:focus-visible{ outline:1px dashed var(--accent); outline-offset:2px; }
+  .no-print { display:none !important; }
+}
 </style>
 </head>
 <body>
-<h1>Index</h1>
-<div class="meta">Public site <small id="count"></small></div>
-<div class="index-controls">
-  <div class="view-switch" role="group" aria-label="Index view">
-    <button type="button" class="view-button" data-view-mode="tree" aria-pressed="true">Tree</button>
-    <button type="button" class="view-button" data-view-mode="flat" aria-pressed="false">Flat</button>
+<main>
+<header>
+  <div><h1>Index</h1><span id="count" role="status"></span></div>
+  <div class="reader-controls no-print" role="group" aria-label="Reading options"><button class="theme-option no-print" type="button"
+  data-reader-option="theme:dark" data-reader-group="theme"
+  data-reader-value="dark" aria-label="Switch to dark mode" title="Switch to dark mode"
+  aria-pressed="true"><span aria-hidden="true">☾</span></button>
+<button class="theme-option no-print" type="button"
+  data-reader-option="theme:light" data-reader-group="theme"
+  data-reader-value="light" aria-label="Switch to light mode" title="Switch to light mode"
+  aria-pressed="false"><span aria-hidden="true">☀</span></button></div>
+<script>window.readerPreferences.bindControls();</script>
+</header>
+<div class="search" role="search">
+  <input id="q" type="search" placeholder="Search…" aria-label="Search titles, paths, headings, descriptions and keywords"
+         aria-keyshortcuts="/ Escape" aria-describedby="search-hint">
+  <span id="search-hint" class="search-hint no-print"><kbd>/</kbd> focus &nbsp; <kbd>Esc</kbd> clear</span>
+</div>
+<div class="index-controls no-print">
+  <div class="reader-controls" role="group" aria-label="Index view">
+    <button type="button" data-view-mode="tree" aria-pressed="true">Tree</button>
+    <button type="button" data-view-mode="flat" aria-pressed="false">Flat</button>
   </div>
-  <div id="tree-actions" class="tree-actions">
-    <div class="tree-levels" role="group" aria-label="Expand index levels">
-      <button type="button" class="tree-level-button" data-tree-level="0" aria-pressed="false">0</button>
-      <button type="button" class="tree-level-button" data-tree-level="1" aria-pressed="false">1</button>
-      <button type="button" class="tree-level-button" data-tree-level="2" aria-pressed="false">2</button>
-      <button type="button" class="tree-level-button" data-tree-level="3" aria-pressed="false">3</button>
+  <div id="tree-actions" class="depth">
+    <span id="depth-label" class="depth-label">Depth</span>
+    <div class="reader-controls" role="group" aria-labelledby="depth-label">
+      <button type="button" data-tree-level="0">0</button>
+      <button type="button" data-tree-level="1">1</button>
+      <button type="button" data-tree-level="2">2</button>
+      <button type="button" data-tree-level="3">3</button>
+      <button type="button" data-tree-level="all">All</button>
     </div>
-    <button type="button" class="tree-action" data-tree-action="expand">Expand all</button>
-    <button type="button" class="tree-action" data-tree-action="collapse">Collapse all</button>
   </div>
 </div>
-<input id="q" type="search" placeholder="Search title, path, headings, description, keywords…" autofocus>
 <table id="tbl" data-view="tree">
-<thead class="sticky">
+<colgroup><col><col class="path-col"><col class="modified-col"><col class="words-col"></colgroup>
+<thead>
 <tr>
-  <th data-k="title">Title</th>
-  <th data-k="relpath">Path</th>
-  <th data-k="mtime">Modified</th>
-  <th class="num" data-k="word_count">Words</th>
+  <th data-k="title"><button type="button">Title</button></th>
+  <th data-k="relpath"><button type="button">Path</button></th>
+  <th data-k="mtime"><button type="button">Modified</button></th>
+  <th class="num" data-k="word_count"><button type="button">Words</button></th>
 </tr>
 </thead>
 <tbody></tbody>
-<tfoot><tr><td colspan="4">Generated on 2026-12-20 07:12</td></tr></tfoot>
 </table>
+<p id="empty" hidden>No matching files.</p>
+<footer><span>Public site</span><span id="generated"></span></footer>
+</main>
 
 <script>
-// Raw JS braces are safe now because this is NOT a Python f-string.
-const DATA = [{"about": "Agrofloresta — 20260625 · [não, agrofloresta, saf, dia]", "first_paragraph": "Converted from agrofloresta0.md in 2026-12-20 07:12:09", "headings": ["Agrofloresta", "20260625", "20260626", "20260627", "20260628", "20260629"], "meta_description": null, "mtime": 1797765130, "og_title": null, "path": "dynamic/agrofloresta/agrofloresta0.html", "relpath": "dynamic/agrofloresta/agrofloresta0.html", "size_bytes": 7932926, "title": "Agrofloresta", "top_keywords": ["não", "agrofloresta", "saf", "dia", "plantas", "irrigação", "mutirão", "água", "mesmo", "fazer", "depois", "cuidado"], "word_count": 7117}, {"about": "Gestão de resíduos — O que fazer com … · [resíduos, não, lixo, plástico]", "first_paragraph": "Converted from gestao_de_residuos.md in 2026-12-20 07:12:11", "headings": ["Gestão de resíduos", "O que fazer com …", "Recapitulando …", "Algumas ilustrações", "Discussão", "Referências"], "meta_description": null, "mtime": 1797765131, "og_title": null, "path": "dynamic/agrofloresta/gestao_de_residuos.html", "relpath": "dynamic/agrofloresta/gestao_de_residuos.html", "size_bytes": 480967, "title": "Gestão de resíduos", "top_keywords": ["resíduos", "não", "lixo", "plástico", "queima", "queimar", "oms", "health", "página", "fazer", "papel", "pdf"], "word_count": 998}, {"about": "Gestão de resíduos v.no_bs — ORGÂNICO · [resíduos, gestão, orgânico, não-orgânico]", "first_paragraph": "Converted from gestao_de_residuos_no_bs.md in 2026-12-20 07:12:11", "headings": ["Gestão de resíduos v.no_bs", "ORGÂNICO", "NÃO-ORGÂNICO"], "meta_description": null, "mtime": 1797765131, "og_title": null, "path": "dynamic/agrofloresta/gestao_de_residuos_no_bs.html", "relpath": "dynamic/agrofloresta/gestao_de_residuos_no_bs.html", "size_bytes": 135845, "title": "Gestão de resíduos v.no_bs", "top_keywords": ["resíduos", "gestão", "orgânico", "não-orgânico", "contents", "text", "galinhas", "composteira", "cozinha", "guardar", "levar", "cidade"], "word_count": 69}, {"about": "Blog to Santo Daime — 20261112 · [não, daime, mesmo, força]", "first_paragraph": "Converted from celoj.md in 2026-12-20 07:12:12", "headings": ["Blog to Santo Daime", "20261112", "20261114", "26261115", "20261116", "20261117"], "meta_description": null, "mtime": 1797765132, "og_title": null, "path": "dynamic/celoj/celoj.html", "relpath": "dynamic/celoj/celoj.html", "size_bytes": 1393034, "title": "Blog to Santo Daime", "top_keywords": ["não", "daime", "mesmo", "força", "pouco", "depois", "agora", "dia", "lixo", "coisas", "medo", "vida"], "word_count": 991}, {"about": "Psychedhamma — 143/143 - 10 January 2023 · [open, unable, display, file]", "first_paragraph": "Selected perceptions as I lived through the year in a Vipassana Meditation Centre.", "headings": ["Psychedhamma", "143/143 - 10 January 2023", "142/143 - 7 January 2023", "141/143 - 29 December 2022", "140/143 - 29 December 2022", "139/143 - 29 December 2022"], "meta_description": null, "mtime": 1797765132, "og_title": null, "path": "static/psychedhamma/index.html", "relpath": "static/psychedhamma/index.html", "size_bytes": 166256, "title": "Psychedhamma · local archive", "top_keywords": ["open", "unable", "display", "file", "image", "video", "gallery", "october", "december", "march", "november", "june"], "word_count": 1157}];
-const VIEW_STORAGE_KEY = 'autoblog-index-view-v1';
-const EXPANDED_STORAGE_KEY = 'autoblog-index-expanded-v1';
-const collator = new Intl.Collator(undefined, {numeric:true, sensitivity:'base'});
+const DATA = [{"about": "Agrofloresta — 20260625 · [não, agrofloresta, saf, dia]", "first_paragraph": "Converted from agrofloresta0.md in 2026-12-29 09:23:41", "headings": ["Agrofloresta", "20260625", "20260626", "20260627", "20260628", "20260629"], "meta_description": null, "mtime": 1798550622, "og_title": null, "path": "dynamic/agrofloresta/agrofloresta0.html", "relpath": "dynamic/agrofloresta/agrofloresta0.html", "size_bytes": 7932928, "title": "Agrofloresta", "top_keywords": ["não", "agrofloresta", "saf", "dia", "plantas", "irrigação", "mutirão", "água", "mesmo", "fazer", "depois", "cuidado"], "word_count": 7117}, {"about": "Gestão de resíduos — O que fazer com … · [resíduos, não, lixo, plástico]", "first_paragraph": "Converted from gestao_de_residuos.md in 2026-12-29 09:23:43", "headings": ["Gestão de resíduos", "O que fazer com …", "Recapitulando …", "Algumas ilustrações", "Discussão", "Referências"], "meta_description": null, "mtime": 1798550623, "og_title": null, "path": "dynamic/agrofloresta/gestao_de_residuos.html", "relpath": "dynamic/agrofloresta/gestao_de_residuos.html", "size_bytes": 480969, "title": "Gestão de resíduos", "top_keywords": ["resíduos", "não", "lixo", "plástico", "queima", "queimar", "oms", "health", "página", "fazer", "papel", "pdf"], "word_count": 998}, {"about": "Gestão de resíduos v.no_bs — ORGÂNICO · [resíduos, gestão, orgânico, não-orgânico]", "first_paragraph": "Converted from gestao_de_residuos_no_bs.md in 2026-12-29 09:23:43", "headings": ["Gestão de resíduos v.no_bs", "ORGÂNICO", "NÃO-ORGÂNICO"], "meta_description": null, "mtime": 1798550623, "og_title": null, "path": "dynamic/agrofloresta/gestao_de_residuos_no_bs.html", "relpath": "dynamic/agrofloresta/gestao_de_residuos_no_bs.html", "size_bytes": 135847, "title": "Gestão de resíduos v.no_bs", "top_keywords": ["resíduos", "gestão", "orgânico", "não-orgânico", "contents", "text", "galinhas", "composteira", "cozinha", "guardar", "levar", "cidade"], "word_count": 69}, {"about": "Blog to Santo Daime — 20261112 · [não, daime, mesmo, força]", "first_paragraph": "Converted from celoj.md in 2026-12-29 09:23:44", "headings": ["Blog to Santo Daime", "20261112", "20261114", "26261115", "20261116", "20261117"], "meta_description": null, "mtime": 1798550624, "og_title": null, "path": "dynamic/celoj/celoj.html", "relpath": "dynamic/celoj/celoj.html", "size_bytes": 1393036, "title": "Blog to Santo Daime", "top_keywords": ["não", "daime", "mesmo", "força", "pouco", "depois", "agora", "dia", "lixo", "coisas", "medo", "vida"], "word_count": 991}, {"about": "Psychedhamma — 143/143 - 10 January 2023 · [open, unable, display, file]", "first_paragraph": "Selected perceptions as I lived through the year in a Vipassana Meditation Centre.", "headings": ["Psychedhamma", "143/143 - 10 January 2023", "142/143 - 7 January 2023", "141/143 - 29 December 2022", "140/143 - 29 December 2022", "139/143 - 29 December 2022"], "meta_description": null, "mtime": 1798550624, "og_title": null, "path": "static/psychedhamma/index.html", "relpath": "static/psychedhamma/index.html", "size_bytes": 166256, "title": "Psychedhamma · local archive", "top_keywords": ["open", "unable", "display", "file", "image", "video", "gallery", "october", "december", "march", "november", "june"], "word_count": 1157}];
+const collator = new Intl.Collator(document.documentElement.lang, {numeric:true, sensitivity:'base'});
 const table = document.getElementById('tbl');
 const tbody = table.querySelector('tbody');
 const q = document.getElementById('q');
@@ -176,7 +432,12 @@ const columnLabels = Object.fromEntries(
   Array.from(table.querySelectorAll('th[data-k]'), th => [th.dataset.k, th.textContent.trim()])
 );
 
-function fmtDate(ts){try{return new Date(ts*1000).toISOString().slice(0,16).replace('T',' ')}catch(e){return ''}}
+function fmtDate(ts){
+  const date = new Date(ts * 1000);
+  return Number.isFinite(date.getTime())
+    ? date.toISOString().slice(0, 16).replaceAll('-', '/').replace('T', ' ') : '';
+}
+document.getElementById('generated').textContent = 'Generated ' + fmtDate(1798550626) + ' UTC';
 function esc(value){
   const chars = {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};
   return String(value ?? '').replace(/[&<>"']/g, char => chars[char]);
@@ -185,16 +446,20 @@ function normalizedRelpath(row){
   return String(row.relpath || row.path || '').replace(/\\/g, '/');
 }
 function pageLink(row){
-  return `<a href="${esc(encodeURI(normalizedRelpath(row)))}" target="_blank" rel="noopener">${esc(row.title||'—')}</a>`;
+  const href = normalizedRelpath(row).split('/').map(encodeURIComponent).join('/');
+  return `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(row.title||'—')}</a>`;
+}
+function treeGuides(depth){
+  return `<span class="tree-guides" aria-hidden="true">${'<i></i>'.repeat(depth)}</span>`;
 }
 
 function pageRowHTML(row, depth=null){
   const title = depth === null
     ? pageLink(row)
-    : `<div class="tree-entry" style="--tree-depth:${depth}"><span class="tree-leaf" aria-hidden="true">·</span>${pageLink(row)}</div>`;
+    : `<div class="tree-entry">${treeGuides(depth)}${pageLink(row)}</div>`;
   return `<tr>
     <td class="row-title">${title}</td>
-    <td class="dim row-path">${esc(row.relpath||row.path)}</td>
+    <td class="row-path">${esc(normalizedRelpath(row))}</td>
     <td data-label="${esc(columnLabels.mtime)}">${fmtDate(row.mtime)}</td>
     <td class="num" data-label="${esc(columnLabels.word_count)}">${row.word_count||0}</td>
   </tr>`;
@@ -246,14 +511,6 @@ function buildTree(rows){
   return root;
 }
 
-function gatherFolderPaths(node, paths=[]){
-  node.folders.forEach(folder => {
-    paths.push(folder.path);
-    gatherFolderPaths(folder, paths);
-  });
-  return paths;
-}
-
 function gatherFolderDepths(node, depth=0, depths=new Map()){
   node.folders.forEach(folder => {
     depths.set(folder.path, depth);
@@ -262,41 +519,57 @@ function gatherFolderDepths(node, depth=0, depths=new Map()){
   return depths;
 }
 
-function storedValue(key){
-  try{return window.localStorage.getItem(key)}catch(e){return null}
-}
-function storeValue(key, value){
-  try{window.localStorage.setItem(key, value)}catch(e){}
-}
-function loadExpandedPaths(defaultPaths){
-  const raw = storedValue(EXPANDED_STORAGE_KEY);
-  if(raw === null) return new Set(defaultPaths);
-  try{
-    const paths = JSON.parse(raw);
-    return new Set(Array.isArray(paths) ? paths : []);
-  }catch(e){return new Set(defaultPaths)}
-}
-
 const TREE = buildTree(DATA);
-const ALL_FOLDER_PATHS = gatherFolderPaths(TREE);
 const FOLDER_DEPTHS = gatherFolderDepths(TREE);
-const expandedPaths = loadExpandedPaths(ALL_FOLDER_PATHS);
-const searchCollapsedPaths = new Set();
-let sortKey = 'word_count';
-let sortDir = -1;
-let viewMode = storedValue(VIEW_STORAGE_KEY) === 'flat' ? 'flat' : 'tree';
-let selectedTreeLevel = null;
+const indexSettings = {
+  key: 'autoblog.index.v2',
+  load(){
+    try {
+      const saved = JSON.parse(localStorage.getItem(this.key));
+      if(saved && typeof saved === 'object') return saved;
+      const view = localStorage.getItem('autoblog-index-view-v1');
+      const expanded = JSON.parse(localStorage.getItem('autoblog-index-expanded-v1'));
+      if(!Array.isArray(expanded)) return {view};
+      const open = new Set(expanded);
+      return {view, collapsed:[...FOLDER_DEPTHS.keys()].filter(path => !open.has(path))};
+    } catch { return {}; }
+  },
+  save(){
+    try {
+      localStorage.setItem(this.key, JSON.stringify({
+        view:viewMode, query:q.value, sortKey, sortDir,
+        collapsed:[...collapsedPaths], searchCollapsed:[...searchCollapsedPaths]
+      }));
+    } catch { /* Browsing still works when storage is unavailable. */ }
+  }
+};
+
+function knownPaths(paths){
+  return new Set(Array.isArray(paths) ? paths.filter(path => FOLDER_DEPTHS.has(path)) : []);
+}
+const saved = indexSettings.load();
+const collapsedPaths = knownPaths(saved.collapsed);
+const searchCollapsedPaths = knownPaths(saved.searchCollapsed);
+let viewMode = saved.view === 'flat' ? 'flat' : 'tree';
+let sortKey = saved.sortKey === null || Object.hasOwn(columnLabels, saved.sortKey)
+  ? saved.sortKey : 'word_count';
+let sortDir = saved.sortDir === 1 ? 1 : -1;
+q.value = typeof saved.query === 'string' ? saved.query : '';
+
+function activeCollapsedPaths(){
+  return q.value.trim() ? searchCollapsedPaths : collapsedPaths;
+}
 
 function folderRowHTML(node, depth, matchingFiles, expanded){
   return `<tr class="folder-row">
-    <td class="row-title">
-      <button type="button" class="tree-entry tree-toggle" style="--tree-depth:${depth}" data-tree-path="${esc(node.path)}" aria-expanded="${expanded}">
+    <td class="row-title" colspan="4">
+      <button type="button" class="tree-entry tree-toggle" data-tree-path="${esc(node.path)}" aria-expanded="${expanded}">
+        ${treeGuides(depth)}
         <span class="tree-chevron" aria-hidden="true">${expanded ? '▾' : '▸'}</span>
         <span class="folder-name">${esc(node.name)}</span>
         <span class="folder-count">(${matchingFiles})</span>
       </button>
     </td>
-    <td class="dim row-path folder-path">${esc(node.path)}/</td><td></td><td></td>
   </tr>`;
 }
 
@@ -314,7 +587,7 @@ function treeTitle(row){return String(row.title || row.relpath || row.path || ''
 function treeFolders(folders){return folders.slice().sort((a,b) => collator.compare(a.name, b.name))}
 function treeFiles(files){return files.slice().sort((a,b) => collator.compare(treeTitle(a), treeTitle(b)))}
 
-function renderTree(filtered, searching){
+function renderTree(filtered, collapsed){
   const matches = new Set(filtered);
   const matchingCounts = new Map();
   function countMatches(node){
@@ -329,9 +602,7 @@ function renderTree(filtered, searching){
   function appendFolder(node, depth){
     const matchingFiles = matchingCounts.get(node) || 0;
     if(!matchingFiles) return;
-    const expanded = searching
-      ? !searchCollapsedPaths.has(node.path)
-      : expandedPaths.has(node.path);
+    const expanded = !collapsed.has(node.path);
     rows.push(folderRowHTML(node, depth, matchingFiles, expanded));
     if(!expanded) return;
     treeFolders(node.folders).forEach(child => appendFolder(child, depth + 1));
@@ -352,31 +623,30 @@ function renderFlat(filtered){
 }
 
 function sortData(arr){
-  if(!sortKey || !sortDir) return arr.slice();
+  if(!sortKey) return arr;
   return arr.slice().sort((a,b) => {
     if(sortKey === 'mtime' || sortKey === 'word_count'){
-      const na = Number(a[sortKey] ?? 0);
-      const nb = Number(b[sortKey] ?? 0);
-      if(na<nb) return -1*sortDir;
-      if(na>nb) return 1*sortDir;
-      return 0;
+      return sortDir * ((a[sortKey] ?? 0) - (b[sortKey] ?? 0));
     }
-    const va = (a[sortKey] ?? '').toString().toLowerCase();
-    const vb = (b[sortKey] ?? '').toString().toLowerCase();
-    if(va<vb) return -1*sortDir;
-    if(va>vb) return 1*sortDir;
-    return 0;
+    return sortDir * collator.compare(a[sortKey] ?? '', b[sortKey] ?? '');
   });
 }
 
-function updateSortMarkers(){
-  document.querySelectorAll('th[data-k]').forEach(th => {
-    const k = th.getAttribute('data-k');
-    const sorting = viewMode === 'flat' && k === sortKey && sortDir;
-    th.setAttribute('data-sort-marker', sorting ? (sortDir > 0 ? '▲' : '▼') : '');
-    th.setAttribute('aria-disabled', viewMode === 'tree' ? 'true' : 'false');
-    th.title = viewMode === 'tree' ? 'Switch to Flat view to sort' : '';
-    if(sorting){
+function updateControls(){
+  const tree = viewMode === 'tree';
+  table.dataset.view = viewMode;
+  treeActions.hidden = !tree || FOLDER_DEPTHS.size === 0;
+  document.querySelectorAll('[data-view-mode]').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.viewMode === viewMode);
+  });
+  const collapsed = activeCollapsedPaths();
+  for(const [button, level] of depthButtons){
+    const selected = [...FOLDER_DEPTHS].every(([path, depth]) => collapsed.has(path) === (depth >= level));
+    button.setAttribute('aria-pressed', selected);
+  }
+  table.querySelectorAll('th[data-k]').forEach(th => {
+    th.querySelector('button').disabled = tree;
+    if(!tree && th.dataset.k === sortKey){
       th.setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending');
     }else{
       th.removeAttribute('aria-sort');
@@ -384,140 +654,86 @@ function updateSortMarkers(){
   });
 }
 
-function updateTreeLevelControls(){
-  document.querySelectorAll('[data-tree-level]').forEach(button => {
-    button.setAttribute(
-      'aria-pressed',
-      Number(button.dataset.treeLevel) === selectedTreeLevel ? 'true' : 'false'
-    );
-  });
-}
-
-function setTreeExpansionLevel(level){
-  selectedTreeLevel = level;
-  if(q.value.trim()){
-    searchCollapsedPaths.clear();
-    FOLDER_DEPTHS.forEach((depth, path) => {
-      if(depth >= level) searchCollapsedPaths.add(path);
-    });
-  }else{
-    expandedPaths.clear();
-    FOLDER_DEPTHS.forEach((depth, path) => {
-      if(depth < level) expandedPaths.add(path);
-    });
-    storeValue(EXPANDED_STORAGE_KEY, JSON.stringify(Array.from(expandedPaths)));
-  }
-  updateTreeLevelControls();
-  refresh();
-}
-
-function updateViewControls(){
-  table.setAttribute('data-view', viewMode);
-  treeActions.hidden = viewMode !== 'tree';
-  document.querySelectorAll('[data-view-mode]').forEach(button => {
-    button.setAttribute('aria-pressed', button.dataset.viewMode === viewMode ? 'true' : 'false');
-  });
-  updateSortMarkers();
-  updateTreeLevelControls();
-}
-
-function updateCount(matchingFiles){
-  const noun = DATA.length === 1 ? 'file' : 'files';
-  count.textContent = matchingFiles === DATA.length
-    ? `— ${DATA.length} ${noun}`
-    : `— ${matchingFiles} of ${DATA.length} ${noun}`;
-}
-
 function refresh(){
   const query = q.value.trim();
   const filtered = DATA.filter(row => match(row, query));
-  if(viewMode === 'tree'){
-    renderTree(filtered, Boolean(query));
-  }else{
-    renderFlat(filtered);
-  }
-  updateCount(filtered.length);
+  updateControls();
+  if(viewMode === 'tree') renderTree(filtered, activeCollapsedPaths());
+  else renderFlat(filtered);
+  const noun = DATA.length === 1 ? 'file' : 'files';
+  const prefix = filtered.length === DATA.length ? '' : filtered.length + ' of ';
+  count.textContent = prefix + DATA.length + ' ' + noun;
+  document.getElementById('empty').hidden = filtered.length > 0;
+  indexSettings.save();
 }
 
 q.addEventListener('input', () => {
   searchCollapsedPaths.clear();
-  if(selectedTreeLevel !== null){
-    FOLDER_DEPTHS.forEach((depth, path) => {
-      if(depth >= selectedTreeLevel) searchCollapsedPaths.add(path);
-    });
-  }
   refresh();
+});
+
+document.addEventListener('keydown', event => {
+  if(event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey
+     || document.querySelector('dialog[open]')) return;
+  if(event.key === '/' && !event.target.matches('input, textarea, [contenteditable]')){
+    event.preventDefault();
+    q.focus();
+  }else if(event.key === 'Escape' && q.value){
+    event.preventDefault();
+    q.value = '';
+    q.dispatchEvent(new Event('input'));
+  }
 });
 
 tbody.addEventListener('click', event => {
   const button = event.target.closest('[data-tree-path]');
   if(!button) return;
   const path = button.dataset.treePath;
-  const searching = Boolean(q.value.trim());
-  if(searching){
-    if(button.getAttribute('aria-expanded') === 'true') searchCollapsedPaths.add(path);
-    else searchCollapsedPaths.delete(path);
-  }else{
-    if(expandedPaths.has(path)) expandedPaths.delete(path);
-    else expandedPaths.add(path);
-    storeValue(EXPANDED_STORAGE_KEY, JSON.stringify(Array.from(expandedPaths)));
-  }
-  selectedTreeLevel = null;
-  updateTreeLevelControls();
+  const collapsed = activeCollapsedPaths();
+  if(collapsed.has(path)) collapsed.delete(path);
+  else collapsed.add(path);
   refresh();
+  tbody.querySelector('[data-tree-path="' + CSS.escape(path) + '"]').focus({preventScroll:true});
 });
 
+const depthButtons = new Map();
+const availableDepths = new Set(FOLDER_DEPTHS.values());
 document.querySelectorAll('[data-tree-level]').forEach(button => {
+  const level = button.dataset.treeLevel === 'all' ? Infinity : Number(button.dataset.treeLevel);
+  button.hidden = Number.isFinite(level) && !availableDepths.has(level);
+  if(button.hidden) return;
+  depthButtons.set(button, level);
   button.addEventListener('click', () => {
-    setTreeExpansionLevel(Number(button.dataset.treeLevel));
+    const collapsed = activeCollapsedPaths();
+    collapsed.clear();
+    FOLDER_DEPTHS.forEach((depth, path) => {
+      if(depth >= level) collapsed.add(path);
+    });
+    refresh();
   });
 });
 
 document.querySelectorAll('[data-view-mode]').forEach(button => {
   button.addEventListener('click', () => {
     viewMode = button.dataset.viewMode;
-    storeValue(VIEW_STORAGE_KEY, viewMode);
-    updateViewControls();
     refresh();
   });
 });
 
-document.querySelectorAll('[data-tree-action]').forEach(button => {
-  button.addEventListener('click', () => {
-    const expand = button.dataset.treeAction === 'expand';
-    selectedTreeLevel = expand ? null : 0;
-    if(q.value.trim()){
-      searchCollapsedPaths.clear();
-      if(!expand) ALL_FOLDER_PATHS.forEach(path => searchCollapsedPaths.add(path));
-    }else{
-      expandedPaths.clear();
-      if(expand) ALL_FOLDER_PATHS.forEach(path => expandedPaths.add(path));
-      storeValue(EXPANDED_STORAGE_KEY, JSON.stringify(Array.from(expandedPaths)));
-    }
-    updateTreeLevelControls();
-    refresh();
-  });
-});
-
-document.querySelectorAll('th[data-k]').forEach(th => {
-  th.addEventListener('click', () => {
-    if(viewMode !== 'flat') return;
-    const k = th.getAttribute('data-k');
-    if(k !== sortKey){
-      sortKey = k;
+table.querySelectorAll('th[data-k]').forEach(th => {
+  th.querySelector('button').addEventListener('click', () => {
+    if(th.dataset.k !== sortKey){
+      sortKey = th.dataset.k;
       sortDir = 1;
-    } else if(sortDir === 1){
+    }else if(sortDir === 1){
       sortDir = -1;
-    } else {
+    }else{
       sortKey = null;
-      sortDir = 0;
     }
-    updateSortMarkers();
     refresh();
   });
 });
 
-updateViewControls();
 refresh();
 </script>
 </body>
